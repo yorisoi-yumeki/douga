@@ -124,6 +124,13 @@ def 地寸法():
     return 地
 
 
+def 囲いしろ():
+    """関係の囲いが外枠に重ならないよう、ノードの左右に空けておく幅。
+    囲いはノードの外へ（強調枠の張り出し14px ＋ 6px）はみ出すので、
+    その分だけノードを内側に寄せておかないと、囲いが外枠を覆ってしまう。"""
+    return 設定['地'].get('囲いしろ', 0)
+
+
 def 縦書きか():
     return 設定.get('書字方向') == '縦書き'
 
@@ -220,9 +227,7 @@ def 規格を作る(幅, 神名行, 小行):
 def 幅表():
     """相関図の幅から、n個並べる行の規格を作る。
     幅960のときは共通設定.json の表（＝仕様書3節）とぴったり一致する。"""
-    使える幅 = 図幅() - 設定['キャンバス']['外周'] * 2
-    if 地寸法().get('帯ラベル位置') == '左':
-        使える幅 -= 地寸法()['帯ラベル幅']
+    使える幅 = _幅の元()
     余白 = 設定['ノード']['余白']
     字 = 設定['ノード']['神名字サイズ']
     表 = {}
@@ -251,6 +256,40 @@ def 幅表():
 
 
 # ────────────────── データの検査（寸法より先に見る）──────────────────
+# 役割タグに書いてはいけない言葉。いずれも図の形がすでに語っているため、
+# 字にすると情報が増えずに密度だけ上がる（2026年11月28日・案A3）
+続柄の語 = {'長男', '次男', '三男', '四男', '五男', '六男',
+            '長女', '次女', '三女', '四女',
+            '子', '孫', '兄', '弟', '姉', '妹', '兄弟', '姉妹',
+            '夫', '妻', '父', '母', '親', '息子', '娘'}
+
+
+def 書き方を見る(話データ):
+    """止めはしないが、直したほうがよい書き方を挙げる。
+
+    ・役割タグに続柄を書く  → 親子線の横棒がすでに「兄弟だ」と言っている
+    ・役割タグに系統名を書く → カードの色がすでに系統を表している
+    """
+    注意 = []
+    系統 = set(設定['系統'])
+    見た = set()
+    for p in 話データ.get('ページ', {}).values():
+        for 段 in p.get('段', []) + [{'ノード': p.get('配置', [])}]:
+            for nd in 段.get('ノード', []):
+                役 = (nd.get('サブ') or '').strip()
+                if not 役 or (nd['名'], 役) in 見た:
+                    continue
+                見た.add((nd['名'], 役))
+                if 役 in 続柄の語:
+                    注意.append(f'「{nd["名"]}」の役割タグ「{役}」は続柄です。'
+                                f'親子線の横棒が同じことを示しているので、'
+                                f'消すか、その神ならではの一言に変えてください')
+                elif 役 in 系統:
+                    注意.append(f'「{nd["名"]}」の役割タグ「{役}」は系統名です。'
+                                f'カードの色が同じことを示しています')
+    return 注意
+
+
 def データを検める(話データ):
     """名前の綴りや参照のつじつまを見る。寸法の検算より先に呼ぶ。
 
@@ -325,7 +364,10 @@ def データを検める(話データ):
 
 # ────────────────────────── 検算 ──────────────────────────
 def _幅の元():
-    使 = 図幅() - 設定['キャンバス']['外周'] * 2
+    """ノードを並べてよい横幅。**この式はここにしか書かないこと。**
+    以前は 幅表() にも同じ式があり、片方だけ直すと
+    「検算は通ったのに崩れる」事故のもとになっていた。"""
+    使 = 図幅() - 設定['キャンバス']['外周'] * 2 - 囲いしろ() * 2
     if 地寸法().get('帯ラベル位置') == '左':
         使 -= 地寸法()['帯ラベル幅']
     return 使
@@ -464,7 +506,7 @@ def 段の配置(段, 帯上端, 線あり, 話データ=None):
     if 規格['中央寄せ']:
         起点 = 地['幹x'] - 幅 / 2 + ずれ / 2
     else:
-        起点 = 設定['ノード']['起点x'] + ずれ
+        起点 = 設定['ノード']['起点x'] + 囲いしろ() + ずれ
     置く = []
     寄せ = 0
     if 地.get('夫婦の見せ方') == '隣接' and 段.get('夫婦'):
@@ -528,11 +570,23 @@ def HTMLを作る(話データ, ページid, 強調, 書体css):
     W = 図幅(); H = 設定['キャンバス']['高さ']
     部品 = []
 
-    # 帯
+    # 帯。「塗り」は帯を塗りつぶす。「線だけ」は塗らず、世代ラベルの
+    # そばに細い罫線を1本引くだけにする（2026年11月28日・案イ）
+    線だけ = 地.get('帯の見せ方') == '線だけ'
+    if 線だけ:
+        # 区切りは「段と段のあいだ」に1本だけ引く。
+        # ⚠ ラベルの下に引いてはいけない。そこには夫婦の囲いが来るため、
+        #   罫線が囲いを横切ってしまう（2026年11月28日に差し替え）
+        左 = 地['帯左'] + (地['帯ラベル幅'] if 地.get('帯ラベル位置') == '左' else 0)
+        for 段 in 段リスト[1:]:
+            部品.append(f'<div class="帯罫" style="left:{左}px;'
+                        f'top:{段["帯上端"]}px;width:{地["帯左"]+地["帯幅"]-左}px;'
+                        f'height:{地["帯の線太さ"]}px"></div>')
     for 段 in 段リスト:
-        部品.append(
-            f'<div class="帯" style="left:{地["帯左"]}px;top:{段["帯上端"]}px;'
-            f'width:{地["帯幅"]}px;height:{段["帯高"]}px"></div>')
+        if not 線だけ:
+            部品.append(
+                f'<div class="帯" style="left:{地["帯左"]}px;top:{段["帯上端"]}px;'
+                f'width:{地["帯幅"]}px;height:{段["帯高"]}px"></div>')
         if 段['ラベル']:
             if 地.get('帯ラベル位置') == '左':
                 部品.append(
@@ -776,6 +830,7 @@ body{{width:{W}px;height:{H}px;background:{地["背景"]};position:relative;over
 .外枠{{position:absolute;inset:0;border:{設定["キャンバス"]["外周"]}px solid {地["外枠"]}}}
 .帯{{position:absolute;background:{地["帯塗り"]};border:{地["帯枠太さ"]}px solid {地["帯枠"]};
      border-radius:{地["帯角丸"]}px}}
+.帯罫{{position:absolute;z-index:1;background:{地.get("帯の線色", 地["帯枠"])}}}
 .帯ラベル{{position:absolute;font-size:{地["帯ラベル字"]}px;color:{地["帯ラベル色"]};
      font-weight:{書体["帯ラベル太さ"]};line-height:{地["帯ラベル字"]}px}}
 .線{{position:absolute;background:{地["線"]}}}
@@ -789,13 +844,16 @@ body{{width:{W}px;height:{H}px;background:{地["背景"]};position:relative;over
 .小{{position:absolute;z-index:3;text-align:center;font-family:'{m}',serif;
      font-weight:{書体["漢字太さ"]};line-height:1}}
 .サブ{{position:absolute;z-index:3;text-align:center;font-weight:{書体["サブ太さ"]};line-height:1}}
-.強調{{position:absolute;z-index:10}}
+.強調{{position:absolute;z-index:8}}
 .夫婦囲い{{position:absolute;border:3px solid {地["線"]};border-radius:24px}}
-.関係囲い{{position:absolute;border:4px solid;border-radius:26px;z-index:1}}
+/* 重なり順（下→上）：関係囲い0 ＜ 帯罫1 ＜ ノード2 ＜ 文字3 ＜ 関係線4
+   ＜ 強調8 ＜ タグ9 ＜ 札10。
+   ⚠ z-index を書かない要素は、書いてある要素より必ず下になる */
+.関係囲い{{position:absolute;border:4px solid;border-radius:26px;z-index:0}}
 .関係線{{position:absolute;z-index:4}}
 .関係札{{position:absolute;transform:translate(-50%,-50%);color:#fff;
      padding:5px 12px;border-radius:6px;line-height:1;white-space:nowrap;
-     font-weight:{書体["サブ太さ"]};z-index:9}}
+     font-weight:{書体["サブ太さ"]};z-index:10}}
 .帯ラベル縦{{position:absolute;writing-mode:vertical-rl;text-orientation:upright;
      font-size:{地["帯ラベル字"]}px;color:{地["帯ラベル色"]};
      font-weight:{書体["帯ラベル太さ"]};line-height:1}}
@@ -805,12 +863,12 @@ body{{width:{W}px;height:{H}px;background:{地["背景"]};position:relative;over
 .縦役{{position:absolute;z-index:3;writing-mode:vertical-rl;text-orientation:upright;
      font-weight:{書体["サブ太さ"]};line-height:1;opacity:.85}}
 .重ねタグ{{position:absolute;border-radius:{強["太さ"]}px;padding:4px 10px;
-     line-height:1;font-weight:{書体["サブ太さ"]};white-space:nowrap;z-index:6;
+     line-height:1;font-weight:{書体["サブ太さ"]};white-space:nowrap;z-index:9;
      display:flex;align-items:center}}
 .重ねタグ縦{{position:absolute;writing-mode:vertical-rl;text-orientation:upright;
-     border-radius:{強["太さ"]}px;padding:6px 4px;line-height:1;z-index:6;
+     border-radius:{強["太さ"]}px;padding:6px 4px;line-height:1;z-index:9;
      font-weight:{書体["サブ太さ"]}}}
-.タグ{{position:absolute;z-index:6;border-radius:4px;padding:3px 7px;line-height:1;
+.タグ{{position:absolute;z-index:9;border-radius:4px;padding:3px 7px;line-height:1;
      font-weight:{書体["サブ太さ"]};white-space:nowrap}}
 .縦小{{position:absolute;z-index:3;writing-mode:vertical-rl;text-orientation:upright;
      font-family:'{m}',serif;font-weight:{書体["漢字太さ"]};line-height:1}}
@@ -945,15 +1003,15 @@ body{{width:{W}px;height:{H}px;background:{地["背景"]};position:relative;over
 .関係線{{position:absolute}}
 .関係札{{position:absolute;transform:translate(-50%,-50%);color:#fff;
      padding:5px 12px;border-radius:6px;line-height:1;white-space:nowrap;
-     font-weight:{書["サブ太さ"]};z-index:8}}
+     font-weight:{書["サブ太さ"]};z-index:10}}
 .縦名{{position:absolute;z-index:3;writing-mode:vertical-rl;text-orientation:upright;
      font-weight:{書["神名太さ"]};line-height:1}}
 .縦小{{position:absolute;z-index:3;writing-mode:vertical-rl;text-orientation:upright;
      font-family:'{m}',serif;font-weight:{書["漢字太さ"]};line-height:1}}
 .重ねタグ{{position:absolute;border-radius:8px;padding:4px 10px;line-height:1;
-     font-weight:{書["サブ太さ"]};white-space:nowrap;z-index:6;
+     font-weight:{書["サブ太さ"]};white-space:nowrap;z-index:9;
      display:flex;align-items:center}}
-.強調{{position:absolute;z-index:10}}
+.強調{{position:absolute;z-index:8}}
 </style></head><body>
 <div class="外枠"></div>
 {chr(10).join(部品)}
@@ -1005,6 +1063,8 @@ def 生成(話番号, 表だけ=False, 強行=False, 固定段階=False):
     経路 = os.path.join(ここ, 'データ', f'{話番号}.json')
     話データ = json.load(open(経路, encoding='utf-8'))
 
+    for x in 書き方を見る(話データ):
+        print(f'  ⚠ 第{話番号}話 {x}')
     筋 = データを検める(話データ)
     if 筋:
         print(f'✗ 第{話番号}話 データに{len(筋)}件の問題')
