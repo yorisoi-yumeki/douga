@@ -498,7 +498,9 @@ def 段の配置(段, 帯上端, 線あり, 話データ=None):
          else 設定['帯高さ']['線なし前']
     ノード上端 = 帯上端 + 前
     帯高 = 前 + 高さ + 設定['帯高さ']['下余白'] + 規格.get('帯の追加', 0)
-    if any(r.get('表現', '囲い') == '囲い' for r in 段.get('関係', [])):
+    囲う = any(r.get('表現', '囲い') == '囲い' for r in 段.get('関係', [])) or \
+           (段.get('夫婦') and 地寸法().get('夫婦の見せ方') == '囲い')
+    if 囲う:
         帯高 += 設定['関係図']['札の字'] + 24   # 囲いの札のぶん
 
     地 = 地寸法()
@@ -631,18 +633,28 @@ def HTMLを作る(話データ, ページid, 強調, 書体css):
                             f'font-size:{設["札の字"]}px;background:{配["札"]}">'
                             f'{e(rel["札"])}</div>')
 
+        # 夫婦。「囲い」なら、関係と同じピンクの塗り囲い＋札で見せる。
+        # ⚠ データ側で 関係（種=夫婦）を書かなくてよいようにするため、
+        #   ここで同じ見た目を作る。二重線はこのとき引かない
         やり方 = 地.get('夫婦の見せ方', '二重線')
+        配 = 設['関係の色']['夫婦']
         for a, b in 段.get('夫婦', []):
             na = next(x for x in 段['ノード'] if x['名'] == a)
             nb = next(x for x in 段['ノード'] if x['名'] == b)
+            x0 = min(na['x'], nb['x']); x1 = max(na['x'] + na['幅'], nb['x'] + nb['幅'])
+            if やり方 == '囲い':
+                y0 = min(na['y'], nb['y'])
+                y1 = max(na['y'] + na['高さ'], nb['y'] + nb['高さ'])
+                外 = 設定['強調枠']['すきま'] + 設定['強調枠']['太さ'] + 6
+                部品.append(f'<div class="関係囲い" style="left:{x0-外}px;top:{y0-外}px;'
+                            f'width:{x1-x0+外*2}px;height:{y1-y0+外*2}px;'
+                            f'border-color:{配["枠"]};background:{配["塗り"]}"></div>')
+                部品.append(f'<div class="関係札" style="left:{(x0+x1)/2}px;top:{y1+14}px;'
+                            f'font-size:{設["札の字"]}px;background:{配["札"]}">夫婦</div>')
+                continue
             左 = min(na['x'] + na['幅'], nb['x'] + nb['幅'])
             右 = max(na['x'], nb['x'])
             中 = na['y'] + na['高さ'] / 2
-            if やり方 == '囲い':
-                x0 = min(na['x'], nb['x']); x1 = max(na['x'] + na['幅'], nb['x'] + nb['幅'])
-                部品.append(
-                    f'<div class="夫婦囲い" style="left:{x0-10}px;top:{na["y"]-10}px;'
-                    f'width:{x1-x0+20}px;height:{na["高さ"]+20}px"></div>')
             太 = 地['夫婦線太さ'] * (2 if やり方 == '太い二重線' else 1)
             間 = 地['夫婦線間隔'] * (2 if やり方 == '太い二重線' else 1)
             半 = (間 / 2 + 太 / 2)
