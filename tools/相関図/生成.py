@@ -330,6 +330,18 @@ def データを検める(話データ):
                         問題.append(f'{pid} の{i}段目の「夫婦」に書いた「{x}」が、'
                                     f'その段のノードにありません'
                                     f'（その段：{"／".join(名々)}）')
+            # 「親」の名指しは、ひとつ上の段にいる神でなければならない
+            for nd in 段.get('ノード', []):
+                if not nd.get('親'):
+                    continue
+                if i < 2:
+                    問題.append(f'{pid} の1段目「{nd["名"]}」に「親」が書いてあります。'
+                                f'いちばん上の段には親を名指しできません')
+                    continue
+                上 = [x['名'] for x in p['段'][i - 2]['ノード']]
+                if nd['親'] not in 上:
+                    問題.append(f'{pid} の{i}段目「{nd["名"]}」の親「{nd["親"]}」が、'
+                                f'ひとつ上の段にいません（{i-1}段目：{"／".join(上)}）')
             for rel in 段.get('関係', []):
                 for 鍵 in ('a', 'b'):
                     if rel.get(鍵) not in 名々:
@@ -663,12 +675,48 @@ def HTMLを作る(話データ, ページid, 強調, 書体css):
                             f'width:{右-左}px;height:{太}px"></div>')
         if i + 1 < len(段リスト):
             下 = 段リスト[i + 1]
-            子 = [nd for nd in 下['ノード'] if nd.get('続柄', '子') == '子']
-            他 = [nd for nd in 下['ノード'] if nd.get('続柄', '子') != '子']
+            # 「親」を名指ししたノードは、その親から直接線を引く。
+            # 幹（夫婦の中点から下ろす線）は使わない。
+            # ⚠ 夫婦の片方だけから生まれたものを幹につなぐと、
+            #   もう一方も親だという嘘になる（八雷神はイザナミだけの子）
+            名指し = [nd for nd in 下['ノード'] if nd.get('親')]
+            残り = [nd for nd in 下['ノード'] if not nd.get('親')]
+            # ⚠ 同じ親から2人以上に線を引くと、横に走る高さがそろって
+            #   札が重なる。1本ずつ高さをずらす
+            段差 = 設定['関係図']['札の字'] + 12
+            for k, nd in enumerate(名指し):
+                親 = next((x for x in 段['ノード'] if x['名'] == nd['親']), None)
+                if not 親:
+                    continue
+                太 = 地['親子線太さ']
+                px = 親['x'] + 親['幅'] / 2; py = 親['y'] + 親['高さ']
+                cx = nd['x'] + nd['幅'] / 2; cy = nd['y']
+                # 横に走る高さは、通常の兄弟バーと同じ位置から始める。
+                # ⚠ 親と子の中点にすると、帯ラベルの文字に重なる
+                my = 下['ノード上端'] - 地['縦線'] + k * 段差
+                my = min(max(my, py + 10), cy - 10)
+                部品.append(f'<div class="線" style="left:{px-太/2}px;top:{py}px;'
+                            f'width:{太}px;height:{my-py}px"></div>')
+                if abs(px - cx) > 1:
+                    部品.append(f'<div class="線" style="left:{min(px,cx)}px;'
+                                f'top:{my-太/2}px;width:{abs(px-cx)}px;'
+                                f'height:{太}px"></div>')
+                部品.append(f'<div class="線" style="left:{cx-太/2}px;top:{my}px;'
+                            f'width:{太}px;height:{cy-my}px"></div>')
+                # 線に札をつけられる。役割タグはカード幅に縛られるが、
+                # 線の札は空いた場所に置けるので長い言葉が書ける
+                if nd.get('親札'):
+                    配 = 設['関係の色'].get(nd.get('親の種', 'その他'),
+                                             設['関係の色']['その他'])
+                    部品.append(f'<div class="関係札" style="left:{(px+cx)/2}px;'
+                                f'top:{my}px;font-size:{設["札の字"]}px;'
+                                f'background:{配["札"]}">{e(nd["親札"])}</div>')
+            子 = [nd for nd in 残り if nd.get('続柄', '子') == '子']
+            他 = [nd for nd in 残り if nd.get('続柄', '子') != '子']
             # 幹：親の高さ中央（または夫婦線）から兄弟バーまで
             幹上 = 段['ノード'][0]['y'] + 段['ノード'][0]['高さ'] / 2
             バーy = 下['ノード上端'] - 地['縦線']
-            if any(nd.get('続柄', '子') == '子' for nd in 下['ノード']) or \
+            if any(nd.get('続柄', '子') == '子' for nd in 残り) or \
                設定['地'].get('血縁でない線') == '点線':
                 部品.append(f'<div class="線" style="left:{地["幹x"]-地["親子線太さ"]/2}px;'
                             f'top:{幹上}px;width:{地["親子線太さ"]}px;'
