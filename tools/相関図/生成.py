@@ -144,6 +144,50 @@ def 縦の列数(長さ, 上限, 名前=False):
     return min(2, max(1, -(-長さ // 上限)))
 
 
+def カードの形(形, 系, 塗り):
+    """神でないノードを、形で見分けられるようにする。
+
+    ⚠ 色（系統）は「自然」に自然神と事物を一緒に入れているので、
+      緑だけでは綿津見三神（神）と草薙剣（道具）が区別できない。
+      そこで形で分ける（2026年12月6日）。
+        道具   八角形＋縁の彫り込み＋四隅の鋲＝「作られた物」
+        ことば 角丸なし・枠は破線＝「固有名ではない説明」
+    """
+    if not 形:
+        return ''
+    設 = 設定['ノード'].get('形', {}).get(形)
+    if not 設:
+        return ''
+    if 形 == '道具':
+        n = 設['角を切る']; r = 設['鋲の半径']; p = 設['鋲の位置']; 彫 = 設['彫り込み']
+        鋲 = ','.join(f'radial-gradient(circle {r}px at {a}, {系["輪郭"]} 70%, transparent 72%)'
+                      for a in (f'{p}px {p}px', f'calc(100% - {p}px) {p}px',
+                                f'{p}px calc(100% - {p}px)',
+                                f'calc(100% - {p}px) calc(100% - {p}px)'))
+        切 = (f'polygon({n}px 0,calc(100% - {n}px) 0,100% {n}px,'
+              f'100% calc(100% - {n}px),calc(100% - {n}px) 100%,{n}px 100%,'
+              f'0 calc(100% - {n}px),0 {n}px)')
+        return (f';border-radius:0;clip-path:{切};background-image:{鋲}'
+                f';box-shadow:inset 0 0 0 {彫-3}px rgba(0,0,0,0),'
+                f'inset 0 0 0 {彫}px {系["輪郭"]}')
+    if 形 == 'ことば':
+        return f';border-radius:{設["角丸"]}px;border-style:dashed;border-width:{設["破線"]}px'
+    return ''
+
+
+def 強調の形(形, 外):
+    """強調枠を、カードの形に合わせる。
+    ⚠ そろえないと、八角形のカードを角丸の枠が囲む不格好な形になる"""
+    if 形 == '道具':
+        n = 設定['ノード']['形']['道具']['角を切る'] + 外
+        return (f';border-radius:0;clip-path:polygon({n}px 0,calc(100% - {n}px) 0,'
+                f'100% {n}px,100% calc(100% - {n}px),calc(100% - {n}px) 100%,'
+                f'{n}px 100%,0 calc(100% - {n}px),0 {n}px)')
+    if 形 == 'ことば':
+        return ';border-radius:0'
+    return ''
+
+
 def 縦の割り方(語, 上限, 名前=False):
     """縦書きで語を何列に割るか、どこで折るか、画面に出す文字列を一度に決める。
 
@@ -176,7 +220,7 @@ def 縦の割り方(語, 上限, 名前=False):
             '表示': 語[:位置] + '\u3000' * (最長 - 位置) + 語[位置:]}
 
 
-def 縦の規格(幅, 名々, 小々, 役々=None):
+def 縦の規格(幅, 名々, 小々, 役々=None, 字々=None, 小字々=None):
     """縦書き：神名を縦に置く。長い名は2列に折る（右の列から読む）。
 
     ⚠ 段の高さは「いちばん長い名前」ではなく、**1件ずつ高さを出して最大を取る**。
@@ -193,18 +237,31 @@ def 縦の規格(幅, 名々, 小々, 役々=None):
     位置 = t.get('役割の位置', '下')
     役字 = t.get('役割の字', 22)
 
-    def 高さ(語, 文字):
-        上限 = 列上限 if 文字 == 字 else 列上限 + 2
-        return 縦の割り方(語, 上限, 名前=(文字 == 字))['最長列'] * 文字
+    def 高さ(語, 文字, 名前=None):
+        if 名前 is None:
+            名前 = 文字 >= 字
+        上限 = 列上限 if 名前 else 列上限 + 2
+        return 縦の割り方(語, 上限, 名前=名前)['最長列'] * 文字
 
-    名高 = max((高さ(n, 字) for n in 名々 if n), default=0)
-    小高 = max((高さ(k, 漢) for k in 小々 if k), default=0)
+    # ノードごとに神名の大きさを下げられる（名前が長すぎて入らないときの逃げ道）
+    字表 = dict(zip(名々, 字々)) if 字々 else {}
+    小字表 = dict(zip(名々, 小字々)) if 小字々 else {}
+    名高 = max((高さ(n, 字表.get(n) or 字, 名前=True) for n in 名々 if n), default=0)
+    小高 = max((高さ(k, (小字表.get(n) or 漢), 名前=False)
+                for n, k in zip(名々, 小々) if k), default=0)
     中身 = max(名高, 小高)
     if 位置 == '左列':
         役高 = max((高さ(r, 役字) for r in (役々 or []) if r), default=0)
         中身 = max(中身, 役高)
     名列 = max((縦の割り方(n, 列上限, 名前=True)['列数'] for n in 名々 if n), default=1)
+    # 横に要る幅は「列数×その神の字の大きさ」の最大。
+    # ⚠ 列数と字の大きさを別々に最大化すると、字を小さくした神のぶんまで
+    #   大きい字で数えてしまい、入るはずの段が入らないと言われる
+    名の幅 = max((縦の割り方(n, 列上限, 名前=True)['列数'] * (字表.get(n) or 字)
+                  for n in 名々 if n), default=字)
     小列 = max((縦の割り方(k, 列上限 + 2)['列数'] for k in 小々 if k), default=0)
+    小の幅 = max((縦の割り方(k, 列上限 + 2)['列数'] * (小字表.get(n) or 漢)
+                  for n, k in zip(名々, 小々) if k), default=0)
     下の分 = (t['サブ上'] + サ) if 位置 == '下' else 0
     # 枠に重ねるタグは、カードがもともと持つ余白と、親子線の空間に収まるので
     # 縦の追加はゼロ。下辺だけは帯の下に少し出るので、その半分だけ足す
@@ -213,7 +270,7 @@ def 縦の規格(幅, 名々, 小々, 役々=None):
     上の分 = (役字 + 10) if 位置 == '上タグ' else 0
     return {'幅': 幅, '高さ': t['上余白'] + 上の分 + 中身 + 下の分 + t['下余白'],
             '中央寄せ': False, '縦': True, '字': 字, '漢字': 漢, 'サブ': サ,
-            '上余白': t['上余白'], 'すきま': t['名と漢字のすきま'],
+            '上余白': t['上余白'], 'すきま': t['名と漢字のすきま'], '名の幅': 名の幅, '小の幅': 小の幅,
             '中身高': 中身, 'サブy': t['上余白'] + 上の分 + 中身 + t['サブ上'] + サ,
             '役割位置': 位置, '役割字': 役字, '役割すきま': t.get('役割のすきま', 8),
             '上の分': 上の分, '帯の追加': 帯の追加,
@@ -463,9 +520,10 @@ def 縦の検算(話データ):
             規格 = 縦の規格(幅, [x['名'] for x in 段['ノード']],
                           [話データ['ノード'][x['名']].get('小') or ''
                            for x in 段['ノード']],
-                          [x.get('サブ') or '' for x in 段['ノード']])
-            要る = (規格['名列'] * 規格['字'] + 規格['すきま']
-                    + 規格['小列'] * 規格['漢字'])
+                          [x.get('サブ') or '' for x in 段['ノード']],
+                          [話データ['ノード'][x['名']].get('字') for x in 段['ノード']],
+                          [話データ['ノード'][x['名']].get('小字') for x in 段['ノード']])
+            要る = 規格['名の幅'] + 規格['すきま'] + 規格['小の幅']
             if 規格['役割位置'] == '左列':
                 役最長 = max((len(x.get('サブ') or '') for x in 段['ノード']), default=0)
                 要る += 規格['役割すきま'] + 縦の列数(役最長, 規格['列上限'] + 3) * 規格['役割字']
@@ -517,7 +575,9 @@ def 段の配置(段, 帯上端, 線あり, 話データ=None):
         名々 = [nd['名'] for nd in 段['ノード']]
         小々 = [話データ['ノード'][nd['名']].get('小') or '' for nd in 段['ノード']]
         役々 = [nd.get('サブ') or '' for nd in 段['ノード']]
-        規格 = 縦の規格(幅, 名々, 小々, 役々)
+        字々 = [話データ['ノード'][nd['名']].get('字') for nd in 段['ノード']]
+        小字々 = [話データ['ノード'][nd['名']].get('小字') for nd in 段['ノード']]
+        規格 = 縦の規格(幅, 名々, 小々, 役々, 字々, 小字々)
         規格['中央寄せ'] = (n == 1)   # 1個だけの行は幹の真下に中央寄せ（仕様書3節）
     elif 図幅() == 設定['キャンバス']['幅'] or 話データ is None:
         規格 = 幅表()[n]
@@ -818,11 +878,13 @@ def HTMLを作る(話データ, ページid, 強調, 書体css):
                 f'<div class="ノード" style="left:{nd["x"]}px;top:{nd["y"]}px;'
                 f'width:{nd["幅"]}px;height:{nd["高さ"]}px;background:{塗り};'
                 f'border:{設定["ノード"]["輪郭線"]}px solid {系["輪郭"]};'
-                f'border-radius:{設定["ノード"]["角丸"]}px"></div>')
+                f'border-radius:{設定["ノード"]["角丸"]}px'
+                f'{カードの形(話データ["ノード"][nd["名"]].get("形"), 系, 塗り)}"></div>')
             if 規格.get('縦'):
                 名 = nd['名']
                 小 = 話データ['ノード'][nd['名']].get('小')
-                字 = 規格['字']; 漢 = 規格['漢字']
+                字 = 話データ['ノード'][名].get('字') or 規格['字']
+                漢 = 話データ['ノード'][名].get('小字') or 規格['漢字']
                 役 = nd.get('サブ') or ''
                 位置 = 規格['役割位置']; 役字 = 規格['役割字']
                 名割 = 縦の割り方(名, 規格['列上限'], 名前=True)
@@ -866,7 +928,7 @@ def HTMLを作る(話データ, ページid, 強調, 書体css):
                                 f'<div class="重ねタグ縦" style="left:{nd["x"]-tw/2}px;'
                                 f'top:{nd["y"]+24}px;width:{tw}px;'
                                 f'height:{len(役)*tz+22}px;font-size:{tz}px;'
-                                f'color:{地色};background:{文字色};'
+                                f'color:{設定["地"].get("役割の字色", "#FFFFFF")};background:{文字色};'
                                 f'border:2px solid {地色}">{e(役)}</div>')
                         else:
                             y = (nd['y'] - th / 2 if 位置 == '重ね上'
@@ -874,7 +936,7 @@ def HTMLを作る(話データ, ページid, 強調, 書体css):
                             部品.append(
                                 f'<div class="重ねタグ" style="left:{nd["x"]+28}px;'
                                 f'top:{y}px;height:{th}px;font-size:{tz}px;'
-                                f'color:{地色};background:{文字色};'
+                                f'color:{設定["地"].get("役割の字色", "#FFFFFF")};background:{文字色};'
                                 f'border:2px solid {地色}">{e(役)}</div>')
                     elif 位置 == '枠外下':
                         sz = 規格['役割字']
@@ -886,7 +948,7 @@ def HTMLを作る(話データ, ページid, 強調, 書体css):
                         部品.append(
                             f'<div class="タグ" style="left:{nd["x"]+10}px;'
                             f'top:{nd["y"]+8}px;height:{役字+8}px;'
-                            f'font-size:{役字}px;color:{系["塗り"] if not 退場 else 系["輪郭"]};'
+                            f'font-size:{役字}px;color:{設定["地"].get("役割の字色", "#FFFFFF")};'
                             f'background:{文字色}">{e(役)}</div>')
                     else:
                         sz = 規格['サブ']
@@ -936,7 +998,8 @@ def HTMLを作る(話データ, ページid, 強調, 書体css):
                     f'<div class="強調" style="left:{nd["x"]-す-太}px;top:{nd["y"]-す-太}px;'
                     f'width:{nd["幅"]+2*(す+太)}px;height:{nd["高さ"]+2*(す+太)}px;'
                     f'border:{太}px solid {強["色"]};'
-                    f'border-radius:{設定["ノード"]["角丸"]+す+太}px"></div>')
+                    f'border-radius:{設定["ノード"]["角丸"]+す+太}px'
+                    f'{強調の形(話データ["ノード"][nd["名"]].get("形"), す+太)}"></div>')
 
     g, m = 書体['ゴシック'], 書体['明朝']
     return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8">
@@ -1101,7 +1164,7 @@ def 関係図のHTML(話データ, ページid, 強調, 書体css):
             tz = 規格['役割字']; th = tz + 12
             部品.append(f'<div class="重ねタグ" style="left:{nd["x"]+28}px;'
                         f'top:{nd["y"]-th/2}px;height:{th}px;font-size:{tz}px;'
-                        f'color:{系["塗り"] if not 退場 else 地["背景"]};background:{文字色};'
+                        f'color:{設定["地"].get("役割の字色", "#FFFFFF")};background:{文字色};'
                         f'border:2px solid {系["塗り"] if not 退場 else 地["背景"]}">{e(役)}</div>')
     for nd in 置く:
         if nd['名'] in set(強調):
@@ -1110,7 +1173,8 @@ def 関係図のHTML(話データ, ページid, 強調, 書体css):
                 f'<div class="強調" style="left:{nd["x"]-す-太}px;top:{nd["y"]-す-太}px;'
                 f'width:{nd["幅"]+2*(す+太)}px;height:{nd["高さ"]+2*(す+太)}px;'
                 f'border:{太}px solid {強["色"]};'
-                f'border-radius:{設定["ノード"]["角丸"]+す+太}px"></div>')
+                f'border-radius:{設定["ノード"]["角丸"]+す+太}px'
+                f'{強調の形(話データ["ノード"][nd["名"]].get("形"), す+太)}"></div>')
     書 = 設定['書体']; g, m = 書['ゴシック'], 書['明朝']
     return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8">
 <style>
