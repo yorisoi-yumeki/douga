@@ -180,6 +180,29 @@ def カードの形(形, 系, 塗り):
     return ''
 
 
+def 明るさ(色):
+    """#RRGGBB の相対輝度（WCAG）。白文字が読めるかを測るのに使う"""
+    c = 色.lstrip('#')
+    v = []
+    for i in (0, 2, 4):
+        x = int(c[i:i + 2], 16) / 255
+        v.append(x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4)
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]
+
+
+def 札の地色(系, 文字色):
+    """役割タグの地色。白い文字が読める濃さであること。
+
+    ⚠ ふつうは系統の「文字」色（その色みの黒）を使うが、
+      敵対（紅）は塗りが濃いので「文字」が**白**になっている。
+      そのまま地色にすると、白地に白文字でタグが消える（2026年12月6日）。
+      そのときは「輪郭」色を使う（どの系統も白文字との差は6.6倍以上ある）。
+    """
+    if (1.05) / (明るさ(文字色) + 0.05) >= 4.5:
+        return 文字色
+    return 系['輪郭']
+
+
 def 強調の形(形, 外):
     """強調枠を、カードの形に合わせる。
     ⚠ そろえないと、八角形のカードを角丸の枠が囲む不格好な形になる"""
@@ -1296,7 +1319,7 @@ def HTMLを作る(話データ, ページid, 強調, 書体css):
                                 f'<div class="重ねタグ縦" style="left:{nd["x"]-tw/2}px;'
                                 f'top:{nd["y"]+24}px;width:{tw}px;'
                                 f'height:{len(役)*tz+22}px;font-size:{tz}px;'
-                                f'color:{設定["地"].get("役割の字色", "#FFFFFF")};background:{文字色};'
+                                f'color:{設定["地"].get("役割の字色", "#FFFFFF")};background:{札の地色(系, 文字色)};'
                                 f'border:2px solid {地色}">{e(役)}</div>')
                         else:
                             y = (nd['y'] - th / 2 if 位置 == '重ね上'
@@ -1304,7 +1327,7 @@ def HTMLを作る(話データ, ページid, 強調, 書体css):
                             部品.append(
                                 f'<div class="重ねタグ" style="left:{nd["x"]+28}px;'
                                 f'top:{y}px;height:{th}px;font-size:{tz}px;'
-                                f'color:{設定["地"].get("役割の字色", "#FFFFFF")};background:{文字色};'
+                                f'color:{設定["地"].get("役割の字色", "#FFFFFF")};background:{札の地色(系, 文字色)};'
                                 f'border:2px solid {地色}">{e(役)}</div>')
                     elif 位置 == '枠外下':
                         sz = 規格['役割字']
@@ -1533,7 +1556,7 @@ def 関係図のHTML(話データ, ページid, 強調, 書体css):
             tz = 規格['役割字']; th = tz + 12
             部品.append(f'<div class="重ねタグ" style="left:{nd["x"]+28}px;'
                         f'top:{nd["y"]-th/2}px;height:{th}px;font-size:{tz}px;'
-                        f'color:{設定["地"].get("役割の字色", "#FFFFFF")};background:{文字色};'
+                        f'color:{設定["地"].get("役割の字色", "#FFFFFF")};background:{札の地色(系, 文字色)};'
                         f'border:2px solid {系["塗り"] if not 退場 else 地["背景"]}">{e(役)}</div>')
     for nd in 置く:
         if nd['名'] in set(強調):
