@@ -350,6 +350,46 @@ def 縦の割り方(語, 上限, 名前=False, 文字=None, 収まる=None):
             '表示': 語[:位置] + '\u3000' * (最長 - 位置) + 語[位置:]}
 
 
+def 対の段組み(名, 小, 字, 漢):
+    """「ヤタノカガミ・ヤサカニノマガタマ」のように「・」で2つ以上に分かれる
+    名前は、読みと漢字を**ひと組ずつ横に並べる**（決定#76）。
+
+        ふつう                  対で並べる
+        ┌──────────┐            ┌──────────┐
+        │八ヤ      │            │八ヤ      │
+        │咫タ      │            │咫タ      │
+        │鏡ノ      │            │鏡ノ      │
+        │・カ      │            │・カ      │
+        │八ガ      │            │  ガ      │
+        │尺ミ      │            │  ミ      │
+        │瓊・      │            │八ヤ      │  ← 漢字が読みの真横に来る
+        │勾ヤ      │            │尺サ      │
+        │玉サ      │            │瓊カ      │
+        │  カ      │            │勾ニ      │
+        │  ニ      │            │玉ノ      │
+        │  ノ      │            │  マ      │
+        │（以下、  │            │  ガ      │
+        │  漢字は  │            │  タ      │
+        │  空き）  │            │  マ      │
+        └──────────┘            └──────────┘
+
+    ⚠ そろえないと、漢字の行だけ上に寄って下半分が空く。
+      「・」は読みのほうの末尾につける（漢字にもつける）。
+    返すのは [{'名','小','高'}]。対にしないときは None。
+    """
+    if not 小 or '\u30fb' not in 名 or '\u30fb' not in 小:
+        return None
+    な = 名.split('\u30fb'); こ = 小.split('\u30fb')
+    if len(な) != len(こ) or len(な) < 2:
+        return None
+    組 = []
+    for i in range(len(な)):
+        しめ = '\u30fb' if i < len(な) - 1 else ''
+        a = な[i] + しめ; b = こ[i] + しめ
+        組.append({'名': a, '小': b, '高': max(len(a) * 字, len(b) * 漢)})
+    return 組
+
+
 def 縦の規格(幅, 名々, 小々, 役々=None, 字々=None, 小字々=None, ゆとり=0, 顔上限=None):
     """縦書き：神名を縦に置く。長い名は2列に折る（右の列から読む）。
 
@@ -376,10 +416,15 @@ def 縦の規格(幅, 名々, 小々, 役々=None, 字々=None, 小字々=None, 
     # ノードごとに神名の大きさを下げられる（名前が長すぎて入らないときの逃げ道）
     字表 = dict(zip(名々, 字々)) if 字々 else {}
     小字表 = dict(zip(名々, 小字々)) if 小字々 else {}
-    名高 = max((高さ(n, 字表.get(n) or 字, 名前=True) for n in 名々 if n), default=0)
-    小高 = max((高さ(k, (小字表.get(n) or 漢), 名前=False)
-                for n, k in zip(名々, 小々) if k), default=0)
-    中身 = max(名高, 小高)
+    対表 = {n: 対の段組み(n, k, 字表.get(n) or 字, 小字表.get(n) or 漢)
+            for n, k in zip(名々, 小々) if n}
+
+    def 一件の高さ(n, k):
+        if 対表.get(n):
+            return sum(x['高'] for x in 対表[n])
+        return max(高さ(n, 字表.get(n) or 字, 名前=True),
+                   高さ(k, 小字表.get(n) or 漢, 名前=False) if k else 0)
+    中身 = max((一件の高さ(n, k) for n, k in zip(名々, 小々) if n), default=0)
     if 位置 == '左列':
         役高 = max((高さ(r, 役字) for r in (役々 or []) if r), default=0)
         中身 = max(中身, 役高)
@@ -388,25 +433,31 @@ def 縦の規格(幅, 名々, 小々, 役々=None, 字々=None, 小字々=None, 
     #   （折ると横幅を2倍食うだけで、段は低くならない）。
     #   どこまでほどけるかはページ全体の余りしだいなので、
     #   候補を「ほどき」で返し、ページを組む() が余りと見比べて決める（決定#73）
-    要る高 = sorted({len(n) * (字表.get(n) or 字) for n in 名々 if n} |
+    要る高 = sorted({sum(x['高'] for x in 対表[n]) if 対表.get(n)
+                     else len(n) * (字表.get(n) or 字) for n in 名々 if n} |
                     {len(k) * (小字表.get(n) or 漢)
-                     for n, k in zip(名々, 小々) if k})
+                     for n, k in zip(名々, 小々) if k and not 対表.get(n)})
     if ゆとり > 0 and 要る高:
         中身 = max(中身, min(中身 + ゆとり, 要る高[-1]))
     # 段の高さが決まったので、1列で収まるものは折り返しを取り消す。
     # これをしないと、折る必要がないのに2列になって横幅を無駄に食う
-    def 割(語, 文字, 名前):
+    def 割(語, 文字, 名前, 対=False):
+        # ⚠ 対で並べるノードは、読みも漢字も必ず1列（組ごとに横に並べるため）
+        if 対:
+            return {'列数': 1, '最長列': len(語), '表示': 語}
         上限 = 列上限 if 名前 else 列上限 + 2
         return 縦の割り方(語, 上限, 名前=名前, 文字=文字, 収まる=中身)
-    名列 = max((割(n, 字表.get(n) or 字, True)['列数'] for n in 名々 if n), default=1)
+    名列 = max((割(n, 字表.get(n) or 字, True, bool(対表.get(n)))['列数']
+                for n in 名々 if n), default=1)
     # 横に要る幅は「列数×その神の字の大きさ」の最大。
     # ⚠ 列数と字の大きさを別々に最大化すると、字を小さくした神のぶんまで
     #   大きい字で数えてしまい、入るはずの段が入らないと言われる
-    名の幅 = max((割(n, 字表.get(n) or 字, True)['列数'] * (字表.get(n) or 字)
-                  for n in 名々 if n), default=字)
-    小列 = max((割(k, 小字表.get(n) or 漢, False)['列数']
+    名の幅 = max((割(n, 字表.get(n) or 字, True, bool(対表.get(n)))['列数']
+                  * (字表.get(n) or 字) for n in 名々 if n), default=字)
+    小列 = max((割(k, 小字表.get(n) or 漢, False, bool(対表.get(n)))['列数']
                 for n, k in zip(名々, 小々) if k), default=0)
-    小の幅 = max((割(k, 小字表.get(n) or 漢, False)['列数'] * (小字表.get(n) or 漢)
+    小の幅 = max((割(k, 小字表.get(n) or 漢, False, bool(対表.get(n)))['列数']
+                  * (小字表.get(n) or 漢)
                   for n, k in zip(名々, 小々) if k), default=0)
     下の分 = (t['サブ上'] + サ) if 位置 == '下' else 0
     # 枠に重ねるタグは、カードがもともと持つ余白と、親子線の空間に収まるので
@@ -1139,9 +1190,15 @@ def HTMLを作る(話データ, ページid, 強調, 書体css):
                 役 = nd.get('サブ') or ''
                 位置 = 規格['役割位置']; 役字 = 規格['役割字']
                 収 = 規格['中身高']
-                名割 = 縦の割り方(名, 規格['列上限'], 名前=True, 文字=字, 収まる=収)
+                # 「・」で分かれる名前は、読みと漢字を組ごとに横並びにする（決定#76）
+                対 = 対の段組み(名, 小, 字, 漢)
+                if 対:
+                    名割 = {'列数': 1, '最長列': len(名), '表示': 名}
+                    小割 = {'列数': 1, '最長列': len(小), '表示': 小}
+                else:
+                    名割 = 縦の割り方(名, 規格['列上限'], 名前=True, 文字=字, 収まる=収)
+                    小割 = 縦の割り方(小 or '', 規格['列上限'] + 2, 文字=漢, 収まる=収)
                 名列 = 名割['列数']; 名 = 名割['表示']
-                小割 = 縦の割り方(小 or '', 規格['列上限'] + 2, 文字=漢, 収まる=収)
                 小列 = 小割['列数']
                 名幅 = 名列 * 字; 小幅 = 小列 * 漢
                 役列 = 縦の列数(len(役), 規格['列上限'] + 3) if (役 and 位置 == '左列') else 0
@@ -1171,16 +1228,30 @@ def HTMLを作る(話データ, ページid, 強調, 書体css):
                 # 枠の高さは、そのノードが実際に必要とする高さにする。
                 # 段の最大高さを当てると、短い名前が折り返して隣の列に重なる
                 名高 = 名割['最長列'] * 字
-                部品.append(
-                    f'<div class="縦名" style="left:{名x}px;top:{上}px;'
-                    f'width:{名幅}px;height:{名高}px;font-size:{字}px;'
-                    f'color:{文字色}">{e(名)}</div>')
-                if 小:
+                小x = 名x - 規格['すきま'] - 小幅
+                if 対 and 小:
+                    y = 上
+                    for 組 in 対:
+                        部品.append(
+                            f'<div class="縦名" style="left:{名x}px;top:{y}px;'
+                            f'width:{名幅}px;height:{len(組["名"])*字}px;'
+                            f'font-size:{字}px;color:{文字色}">{e(組["名"])}</div>')
+                        部品.append(
+                            f'<div class="縦小" style="left:{小x}px;top:{y}px;'
+                            f'width:{小幅}px;height:{len(組["小"])*漢}px;'
+                            f'font-size:{漢}px;color:{文字色}">{e(組["小"])}</div>')
+                        y += 組['高']
+                else:
                     部品.append(
-                        f'<div class="縦小" style="left:{名x-規格["すきま"]-小幅}px;'
-                        f'top:{上}px;width:{小幅}px;'
-                        f'height:{小割["最長列"] * 漢}px;font-size:{漢}px;'
-                        f'color:{文字色}">{e(小割["表示"])}</div>')
+                        f'<div class="縦名" style="left:{名x}px;top:{上}px;'
+                        f'width:{名幅}px;height:{名高}px;font-size:{字}px;'
+                        f'color:{文字色}">{e(名)}</div>')
+                    if 小:
+                        部品.append(
+                            f'<div class="縦小" style="left:{小x}px;'
+                            f'top:{上}px;width:{小幅}px;'
+                            f'height:{小割["最長列"] * 漢}px;font-size:{漢}px;'
+                            f'color:{文字色}">{e(小割["表示"])}</div>')
                 if 役:
                     if 位置 == '左列':
                         rx = 名x - (規格['すきま'] + 小幅 if 小 else 0) - 規格['役割すきま'] - 役幅
