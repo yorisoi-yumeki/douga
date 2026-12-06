@@ -188,6 +188,54 @@ def 強調の形(形, 外):
     return ''
 
 
+def 顔の置き場(名, 幅, 高さ, 文字幅, 形=None):
+    """カードの左に顔を置けるか決め、置けるなら（大きさ, 画像のパス）を返す。
+
+    文字は中央寄せをやめて右端に寄せ、空いた左側に顔を入れる。
+    ⚠ 3個並ぶ段ではカードが170pxしかなく、文字だけで110px使うので
+      顔の場所が残らない。そのときは顔なし＝いままでどおりに戻す。
+    """
+    設 = 設定['ノード'].get('顔', {})
+    if not 設.get('使う'):
+        return 0, None
+    p = os.path.join(ここ, 設['置き場'], f'{名}.png')
+    画像 = p if os.path.exists(p) else None
+    # ⚠ 道具と説明のことばに人の影絵を置かない（剣に人の顔は出ない）。
+    #   ただし実物の画像があるなら、剣の絵として出してよい
+    if 形 and not 画像:
+        return 0, None
+    使える = 幅 - 設['左余白'] - 文字幅 - 設['右余白'] - 設['顔と文字のすきま']
+    大 = int(min(幅 * 設['幅の割合'], 設['最大'],
+                 高さ * 設['高さの割合'], max(0, 使える)))
+    if 大 < 設['最小']:
+        return 0, None
+    return 大, 画像
+
+
+def 顔を描く(名, nd, 大, 画像):
+    """顔の画像。無ければ仮の影絵（頭と肩）を描く"""
+    設 = 設定['ノード']['顔']
+    x = nd['x'] + 設['左余白']; y = nd['y'] + (nd['高さ'] - 大) / 2
+    わく = (f'position:absolute;left:{x}px;top:{y}px;'
+            f'width:{大}px;height:{大}px;z-index:3;overflow:hidden')
+    if 画像:
+        import base64
+        with open(画像, 'rb') as fp:
+            b = base64.b64encode(fp.read()).decode()
+        return (f'<div style="{わく}"><img src="data:image/png;base64,{b}" '
+                f'style="width:100%;height:100%;object-fit:cover"></div>')
+    if not 設.get('仮の影絵'):
+        return ''
+    頭 = int(大 * 0.44); 肩 = int(大 * 0.80)
+    return (f'<div style="{わく}">'
+            f'<div style="position:absolute;left:{(大-頭)//2}px;top:{int(大*0.06)}px;'
+            f'width:{頭}px;height:{頭}px;border-radius:50%;background:rgba(0,0,0,.26)"></div>'
+            f'<div style="position:absolute;left:{int(大*0.10)}px;top:{int(大*0.56)}px;'
+            f'width:{肩}px;height:{int(大*0.44)}px;'
+            f'border-radius:{int(大*0.40)}px {int(大*0.40)}px 0 0;'
+            f'background:rgba(0,0,0,.26)"></div></div>')
+
+
 def 縦の割り方(語, 上限, 名前=False, 文字=None, 収まる=None):
     """縦書きで語を何列に割るか、どこで折るか、画面に出す文字列を一度に決める。
 
@@ -908,7 +956,15 @@ def HTMLを作る(話データ, ページid, 強調, 書体css):
                 役幅 = 役列 * 役字
                 幅合計 = (名幅 + (規格['すきま'] + 小幅 if 小 else 0)
                           + (規格['役割すきま'] + 役幅 if 役列 else 0))
-                右端 = nd['x'] + (nd['幅'] + 幅合計) / 2       # 神名は右の列
+                # 顔が入るなら、文字は中央寄せをやめて右端に寄せる
+                顔大, 顔画像 = 顔の置き場(
+                    nd['名'], nd['幅'], nd['高さ'], 幅合計,
+                    話データ['ノード'][nd['名']].get('形'))
+                if 顔大:
+                    右端 = nd['x'] + nd['幅'] - 設定['ノード']['顔']['右余白']
+                    部品.append(顔を描く(nd['名'], nd, 顔大, 顔画像))
+                else:
+                    右端 = nd['x'] + (nd['幅'] + 幅合計) / 2   # 神名は右の列
                 名x = 右端 - 名幅
                 # 枠の高さは、そのノードが実際に必要とする高さにする。
                 # 段の最大高さを当てると、短い名前が折り返して隣の列に重なる
