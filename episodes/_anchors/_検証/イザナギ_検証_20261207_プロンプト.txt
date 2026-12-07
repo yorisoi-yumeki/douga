@@ -1,0 +1,32 @@
+日付：2026年12月7日
+ツール：Canva（MCP連携の generate-image）／縦横比 SQUARE_1_1 を指定
+用途：★検証用。まだ「基準画像」ではない（決定#19の見直し＝課題Uが未了のため）
+
+プロンプト（docs/絵柄仕様.md 1節の共通画風句 ＋ キャラ設定表01 イザナギの固定句）
+---
+cel-shaded anime illustration, flat cel shading, minimal gradients,
+thin uniform clean line art, muted low-saturation earth palette,
+calm unexaggerated expression, eyes not widened, simple pale background,
+ample negative space, soft diffused daylight, no text — front-facing bust
+portrait of a man in his late thirties, facing the viewer directly,
+neutral expression, black hair tied in two large loops at the sides of the
+head, short chin beard, undyed hemp tunic with tube sleeves, indigo
+trousers, pale blue sash, single strand of jade comma-beads
+---
+
+取り出した経路（これが確立できたことが今回の成果）
+  generate-image            → Canvaのメディアid（原寸2048×2048）
+  create-design（参照に指定） → デザインid
+  export-design（寸法指定なし）→ ダウンロードURL
+  curl                      → 1920×1080 のPNG
+  ⚠ export-design に width/height を渡すと「アクセスできません」で失敗する
+  ⚠ サムネイルURL（200px）の寸法を書き換えて原寸を取る方法は拒否された
+
+できた絵の評価
+  ✅ 平坦な塗り・細く均一な線・低彩度・淡い背景・文字なし
+  ✅ みづら／顎の短い髭／生成りの麻の筒袖／藍の袴
+  ✅ 正面・バストアップ・無表情
+  ⚠ 勾玉が丸い玉になっている。勾玉は「く」の字（コンマ形）
+  ⚠ キャラ設定表の「30代後半」より老けて見える（額と頬のしわ）
+  ⚠ 帯が露草色 #38A1DB より灰色寄り
+  ⚠ 書き出しが16:9。仕様の8:9にするには create-design で形式を指定するか、あとで切る
