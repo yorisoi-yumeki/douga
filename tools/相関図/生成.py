@@ -1834,7 +1834,10 @@ if __name__ == '__main__':
         if a.startswith('--段階='):
             段階を当てる(int(a.split('=')[1])); 固定段階 = True
     import glob as _g
-    話 = 引数 or sorted(os.path.splitext(os.path.basename(p))[0]
-                        for p in _g.glob(os.path.join(ここ, 'データ', '*.json')))
+    # ⚠ L3.json は L3生成.py が読む全体系譜図のデータで、L1の「ページ」を持たない。
+    #   2026年12月8日に置かれてから、引数なしで動かすと最後に落ちていた（12月10日に発覚）
+    話 = 引数 or sorted(x for x in (os.path.splitext(os.path.basename(p))[0]
+                                    for p in _g.glob(os.path.join(ここ, 'データ', '*.json')))
+                        if x != 'L3')
     for t in 話:
         生成(t, 表だけ, 強行, 固定段階)
