@@ -28,6 +28,7 @@ sys.path.insert(0, os.path.join(根, 'tools', '尺'))
 import 読み取り as 尺                                    # noqa: E402
 
 出力 = os.path.join(ここ, '出力')
+出力v4 = os.path.join(ここ, '出力_v4')   # ElevenLabs v4 用（間のタグ入り）
 漢 = '一-龥々〆ヶ'
 かな = 'ぁ-ん・ー'
 
@@ -109,6 +110,20 @@ def 変換(本文, 表, またぐ, 記録):
     return t
 
 
+def 間を入れる(文):
+    """ElevenLabs v4 用に、空行へ「間」のタグを入れる（2026年12月12日）。
+
+      v4 は SSML の <break> を読まない。代わりに Audio Tag を使う。
+        カットの切れ目（ブロックの間）  → [long pause]
+        カットの中の段落の切れ目（空行） → [pause]
+      秒数は指定できない（モデルが文脈で決める）。
+      ⚠ タグも文字数として課金される。
+    """
+    塊 = 文.split('\n\n\n')
+    塊 = [re.sub(r'\n\n+', '\n[pause]\n', x.strip()) for x in 塊]
+    return '\n[long pause]\n'.join(塊)
+
+
 def 流す(話, 表, またぐ):
     道, 塊々 = 尺.読む(話)
     記録 = {'ルビ': 0, '伸ばした': [], '削った括弧': [], '表で置換': []}
@@ -118,8 +133,8 @@ def 流す(話, 表, またぐ):
         if not 本文:
             continue
         出.append(変換(本文, 表, またぐ, 記録).strip())
-    文 = '\n\n'.join(x for x in 出 if x)
-    文 = re.sub(r'\n{3,}', '\n\n', 文)
+    出 = [re.sub(r'\n{3,}', '\n\n', x) for x in 出 if x]
+    文 = '\n\n\n'.join(出)       # ブロックの間は空行2つ（v4用に区別するため）
     return 道, 文, 記録
 
 
@@ -128,13 +143,18 @@ def main():
     表 = 読み表()
     またぐ = またぐ表()
     os.makedirs(出力, exist_ok=True)
+    os.makedirs(出力v4, exist_ok=True)
     print(f'読み表 {len(表)}件・助詞をまたぐ語 {len(またぐ)}件を読み込んだ\n')
-    総 = {'ルビ': 0, '伸': 0, '括弧': 0, '字': 0}
+    総 = {'ルビ': 0, '伸': 0, '括弧': 0, '字': 0, 'v4': 0}
     報告 = []
     for 話 in 話々:
         道, 文, 記 = 流す(話, 表, またぐ)
-        先 = os.path.join(出力, f'{話}.txt')
-        open(先, 'w', encoding='utf-8').write(文 + '\n')
+        普通 = re.sub(r'\n{3,}', '\n\n', 文)
+        open(os.path.join(出力, f'{話}.txt'), 'w', encoding='utf-8').write(普通 + '\n')
+        v4 = 間を入れる(文)
+        open(os.path.join(出力v4, f'{話}.txt'), 'w', encoding='utf-8').write(v4 + '\n')
+        総['v4'] += len(v4)
+        文 = 普通
         残 = len(re.findall(f'[{漢}]', 文))
         print(f'第{話}話  {len(文):5,}字  ルビ{記["ルビ"]:3d}件'
               f'（うち前へ伸ばした{len(記["伸ばした"]):2d}件）'
@@ -145,6 +165,7 @@ def main():
     print(f'\n合計  {総["字"]:,}字  ルビ{総["ルビ"]}件'
           f'（前へ伸ばした{総["伸"]}件）  削った括弧{総["括弧"]}件')
     print(f'✓ {出力} に書き出した')
+    print(f'✓ {出力v4} に間のタグ入りを書き出した  {総["v4"]:,}字（タグのぶん +{総["v4"]-総["字"]:,}字）')
     書く要確認(報告)
 
 
