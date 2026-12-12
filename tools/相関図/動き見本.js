@@ -8,7 +8,9 @@ const fs = require('fs');
 const path = require('path');
 
 const 表 = JSON.parse(fs.readFileSync(process.argv[2], 'utf-8'));
-const 移る秒 = 0.3, 暗さ = 0.4, 脈の周期 = 1.6;
+// 強め（--強め）：暗幕を濃く、枠も金色にし、光を大きく。切り替えの瞬間にぱっと光が広がる
+const 強 = !!表.強め;
+const 移る秒 = 強 ? 0.2 : 0.3, 暗さ = 強 ? 0.68 : 0.4, 脈の周期 = 1.6;
 
 (async () => {
   fs.mkdirSync(表.コマ, { recursive: true });
@@ -54,26 +56,36 @@ const 移る秒 = 0.3, 暗さ = 0.4, 脈の周期 = 1.6;
     return 表.神.map((n) => (今.includes(n) ? 1 : 0));
   };
   let 値 = 目標(0);
+  let 光った時 = 値.map(() => -9);
   const なめらか = (a) => a * a * (3 - 2 * a);
   for (let f = 0; f < 総コマ; f++) {
     const t = f / 表.FPS;
     const 目 = 目標(t);
+    目.forEach((x, i) => { if (x === 1 && 値[i] === 0) 光った時[i] = t; });
     値 = 値.map((a, i) => {
       const 差 = 目[i] - a, 歩 = 1 / (移る秒 * 表.FPS);
       return Math.abs(差) <= 歩 ? 目[i] : a + Math.sign(差) * 歩;
     });
     const 脈 = 0.5 + 0.5 * Math.sin((2 * Math.PI * t) / 脈の周期);
-    await ページ.evaluate(({ 値, 脈 }) => {
+    const 弾 = 光った時.map((t0) => (強 ? Math.exp(-(t - t0) / 0.3) : 0));
+    await ページ.evaluate(({ 値, 脈, 強, 弾 }) => {
       const 枠 = [...document.querySelectorAll('.強調')];
       値.forEach((a0, i) => {
         const a = a0 * a0 * (3 - 2 * a0);
         const v = Math.round(255 * (1 - a));
         document.getElementById('穴' + i).setAttribute('fill', `rgb(${v},${v},${v})`);
         枠[i].style.opacity = a;
-        枠[i].style.boxShadow =
-          `0 0 ${18 + 10 * 脈}px ${4 + 4 * 脈}px rgba(255,196,64,${(0.75 + 0.2 * 脈) * a})`;
+        if (強) {
+          枠[i].style.borderColor = '#FFC440';
+          枠[i].style.boxShadow =
+            `0 0 ${34 + 16 * 脈 + 40 * 弾[i]}px ${10 + 6 * 脈 + 20 * 弾[i]}px rgba(255,190,50,${a}),` +
+            `inset 0 0 ${14 + 8 * 脈}px rgba(255,220,120,${0.8 * a})`;
+        } else {
+          枠[i].style.boxShadow =
+            `0 0 ${18 + 10 * 脈}px ${4 + 4 * 脈}px rgba(255,196,64,${(0.75 + 0.2 * 脈) * a})`;
+        }
       });
-    }, { 値, 脈 });
+    }, { 値, 脈, 強, 弾 });
     await ページ.screenshot({ path: path.join(表.コマ, String(f + 1).padStart(5, '0') + '.png') });
     if ((f + 1) % 300 === 0) console.log(`  ${f + 1} / ${総コマ} コマ`);
   }

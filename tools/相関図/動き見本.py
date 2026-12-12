@@ -9,6 +9,7 @@
                                         ffmpeg で 絵の場所＋字幕＋相関図 を重ねる → MP4
 
   $ python3 動き見本.py            # 第1話カット5（結婚の儀式）
+  $ python3 動き見本.py --強め --枚数=4   # 暗さ・光を強めた版を、最初の4枚（約12秒）だけ
 
   前提
     ・python3 生成.py 01 を先に動かしておく（.html/01/ ができる）
@@ -72,10 +73,16 @@ def 声を作る(文, 先):
     return 秒
 
 
+強め = '--強め' in sys.argv
+枚数 = next((int(a.split('=')[1]) for a in sys.argv if a.startswith('--枚数=')), None)
+
+
 def main():
     os.makedirs(作業, exist_ok=True); os.makedirs(出力, exist_ok=True)
     データ = json.load(open(os.path.join(根, 'tools', '字幕', 'データ', f'{話}.json'), encoding='utf-8'))
     番号 = [i + 1 for i, u in enumerate(データ['枚']) if u['ブロック'] == ブロック]
+    if 枚数:
+        番号 = 番号[:枚数]
     割当 = 話し手を決める([データ['枚'][i - 1] for i in 番号])
 
     # 音声と時刻表
@@ -86,7 +93,7 @@ def main():
         表.append({'枚': n, '文': 文, '神': 今, '始': round(t, 3), '終': round(t + 秒, 3)})
         音.append((wav, t)); t += 秒 + 間
     全長 = round(t - 間 + 前後, 3)
-    json.dump({'表': 表, '全長': 全長, 'FPS': FPS, '神': 神, 'html': HTML,
+    json.dump({'表': 表, '全長': 全長, 'FPS': FPS, '神': 神, 'html': HTML, '強め': 強め,
                'コマ': os.path.join(作業, 'コマ')},
               open(os.path.join(作業, '時刻表.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for x in 表:
@@ -116,7 +123,7 @@ def main():
         フ.append(f"[{前の}][{k+3}]overlay=0:0:enable='between(t,{x['始']},{x['終'] + 間})'[s{k}]")
         前の = f's{k}'
     フ.append(f'[{前の}]pad=1920:1080:0:0[左];[左][1]overlay=1248:0[v]')
-    先 = os.path.join(出力, '動き見本_第01話カット5_今話している神.mp4')
+    先 = os.path.join(出力, '動き見本_第01話カット5_今話している神' + ('_強め' if 強め else '') + '.mp4')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *入, '-filter_complex', ';'.join(フ),
                     '-map', '[v]', '-map', '2:a', '-c:v', 'libx264', '-pix_fmt', 'yuv420p',
                     '-crf', '20', '-c:a', 'aac', '-b:a', '160k', '-t', str(全長), 先], check=True)
