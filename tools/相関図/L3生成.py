@@ -10,6 +10,7 @@
 
   $ python3 L3生成.py          # 2案とも書き出す
   $ python3 L3生成.py 強        # 案を指定
+  $ python3 L3生成.py 話        # 各話のまとめ用 15枚（出力/L3/話/NN.png）
 """
 import json
 import os
@@ -61,7 +62,8 @@ def 位置(行i, 列i, 列数):
     return x, y
 
 
-def 作る(案, 強調, 書体css):
+def 作る(案, 強調, 書体css, 出す=None):
+    """出す：図に出すノード名の集合。None なら全部。出さないノードは名前の無い薄い枠にする"""
     地 = 設定['地']
     書 = 設定['書体']
     箱 = {}                                   # 名 → (x, y)
@@ -76,6 +78,8 @@ def 作る(案, 強調, 書体css):
     for 親, 子 in 案.get('親子', []):
         if 親 not in 箱 or 子 not in 箱:
             sys.exit(f'✗ 親子線の相手がいない: {親} → {子}')
+        if 出す is not None and not (親 in 出す and 子 in 出す):
+            continue
         px, py = 箱[親]; cx, cy = 箱[子]
         p = px + 枠幅 / 2; c = cx + 枠幅 / 2
         中 = py + 枠高 + 縦すきま / 2
@@ -85,6 +89,8 @@ def 作る(案, 強調, 書体css):
             部品.append(f'<div style="position:absolute;{s};background:{地["線"]};z-index:1"></div>')
 
     for a, b in 案.get('夫婦', []):
+        if 出す is not None and not (a in 出す and b in 出す):
+            continue
         ax, ay = 箱[a]; bx, _ = 箱[b]
         左 = min(ax, bx) + 枠幅; 右 = max(ax, bx)
         for d in (-3, 3):
@@ -96,6 +102,14 @@ def 作る(案, 強調, 書体css):
     for 行 in 案['行']:
         for nd in 行:
             x, y = 箱[nd['名']]
+            if 出す is not None and nd['名'] not in 出す:
+                # まだ出ていないノード：名前の無い薄い枠（これから埋まる場所）
+                部品.append(
+                    f'<div style="position:absolute;left:{x}px;top:{y}px;'
+                    f'width:{枠幅}px;height:{枠高}px;border-radius:14px;'
+                    f'border:3px dashed {地["線"]};opacity:.35;'
+                    f'box-sizing:border-box;z-index:2"></div>')
+                continue
             系 = 設定['系統'][nd['系統']]
             字 = 字の大きさ(nd['名'])
             破線 = ';border-style:dashed' if nd.get('まとめ') else ''
@@ -138,7 +152,7 @@ def 作る(案, 強調, 書体css):
             + ''.join(部品) + '</body></html>')
 
 
-def 主な処理(選ぶ=None):
+def 主な処理(選ぶ=None, 話ごと=False):
     検算()
     d = json.load(open(データ, encoding='utf-8'))
     強調 = d.get('強調', [])
@@ -166,6 +180,19 @@ def 主な処理(選ぶ=None):
     os.makedirs(出力, exist_ok=True)
     os.makedirs(一時, exist_ok=True)
     指示 = []
+    if 話ごと:
+        # 各話のまとめ用（強く畳む案・決定#87）。それまでの話で加わったノードを積み上げる
+        案 = d['案']['強']
+        出す = set()
+        os.makedirs(os.path.join(出力, '話'), exist_ok=True)
+        for 話 in sorted(d['話ごと']):
+            v = d['話ごと'][話]
+            出す |= set(v['加わる'])
+            h = os.path.join(一時, f'話{話}.html')
+            open(h, 'w', encoding='utf-8').write(作る(案, v['強調'], 書体css, set(出す)))
+            指示.append({'html': h, 'png': os.path.join(出力, '話', f'{話}.png')})
+            print(f'✓ 第{話}話　出す{len(出す):2d}枠　強調 {"・".join(v["強調"])}')
+        案々 = {}
     for 鍵, 案 in 案々.items():
         枠数 = sum(len(r) for r in 案['行'])
         assert all(len(r) <= 4 for r in 案['行']), f'✗ {鍵}：1行5個以上の行がある'
@@ -184,4 +211,7 @@ def 主な処理(選ぶ=None):
 
 
 if __name__ == '__main__':
-    主な処理(sys.argv[1:] or None)
+    if sys.argv[1:] == ['話']:
+        主な処理(話ごと=True)
+    else:
+        主な処理(sys.argv[1:] or None)

@@ -28,6 +28,7 @@ sys.path.insert(0, os.path.join(根, 'tools', '尺'))
 import 読み取り as 尺                                    # noqa: E402
 
 出力 = os.path.join(ここ, '出力')
+出力v4 = os.path.join(ここ, '出力_v4')   # ElevenLabs v4 用（間のタグ入り）
 漢 = '一-龥々〆ヶ'
 かな = 'ぁ-ん・ー'
 
@@ -59,21 +60,48 @@ def またぐ表():
     return json.load(open(道, encoding='utf-8'))['またぐ']
 
 
+太字 = '\x00'   # 太字の切れ目の印。ルビの範囲が太字の外へはみ出さないようにする
+
+
 def 置き換える範囲(前, 読, またぐ):
     """ルビの直前のどこまでが、その読みの対象かを決める。
 
     ❶ 「またぐ」表に載っている語が直前にあれば、それを丸ごと置き換える
     ❷ 載っていなければ、直前の漢字の並びだけを置き換える（安全側）
+    ❸ 県を含む住所は、最後の地名だけを置き換える
+       ★太字の切れ目で止める（2026年12月12日）。
+         「娘**下照比売（したてるひめ）**」の「娘」まで読みに置き換えて
+         消していた誤りを直した（娘・長男・子 の4か所）。
+    戻り値の語は 前 の末尾の文字列そのもの（太字の印を含む）。
     """
+    素 = 前.replace(太字, '')
     for 語 in sorted(またぐ, key=len, reverse=True):
-        if 前.endswith(語) and またぐ[語] == 読:
-            return 語, True
-    m = re.search(f'[{漢}]+$', 前)
-    return (m.group(), False) if m else ('', False)
+        if 素.endswith(語) and またぐ[語] == 読:
+            # 印を含めて、後ろから 語 の字数ぶんさかのぼる
+            n, i = 0, len(前)
+            while n < len(語):
+                i -= 1
+                if 前[i] != 太字:
+                    n += 1
+            return 前[i:], True
+    前2 = 前.rstrip(太字)
+    m = re.search(f'[{漢}]+$', 前2)
+    if not m:
+        return '', False
+    始 = m.start()
+    # ❸ 住所は最後の地名だけに読みが付いている（2026年12月12日）
+    #    「島根県松江市東出雲町揖屋（いや）」→ 揖屋 だけを置き換える。
+    #    県を含む並びに限る（「市寸島比売」のような名前を切らないため）
+    if '県' in m.group():
+        切 = [i for i, c in enumerate(m.group()[:-1]) if c in '県市郡区町村']
+        if 切:
+            始 += 切[-1] + 1
+    return 前[始:], False
 
 
 def 変換(本文, 表, またぐ, 記録):
-    t = 本文.replace('**', '')
+    t = 本文.replace('**', 太字)
+    t = re.sub(r'［[^］]*］', '', t)   # ⓪ 話し手の印（字幕用・読まない。docs/字幕仕様.md）
 
     # ❷ ひらがな以外の丸括弧を削る
     def 括弧(m):
@@ -96,7 +124,9 @@ def 変換(本文, 表, またぐ, 記録):
         t = t[:始] + 読 + t[m.end():]
         記録['ルビ'] += 1
         if 伸:
-            記録['伸ばした'].append((語, 読))
+            記録['伸ばした'].append((語.replace(太字, ''), 読))
+
+    t = t.replace(太字, '')
 
     # ❸ 鍵括弧の記号を取る
     t = t.replace('「', '').replace('」', '')
@@ -109,6 +139,20 @@ def 変換(本文, 表, またぐ, 記録):
     return t
 
 
+def 間を入れる(文):
+    """ElevenLabs v4 用に、空行へ「間」のタグを入れる（2026年12月12日）。
+
+      v4 は SSML の <break> を読まない。代わりに Audio Tag を使う。
+        カットの切れ目（ブロックの間）  → [long pause]
+        カットの中の段落の切れ目（空行） → [pause]
+      秒数は指定できない（モデルが文脈で決める）。
+      ⚠ タグも文字数として課金される。
+    """
+    塊 = 文.split('\n\n\n')
+    塊 = [re.sub(r'\n\n+', '\n[pause]\n', x.strip()) for x in 塊]
+    return '\n[long pause]\n'.join(塊)
+
+
 def 流す(話, 表, またぐ):
     道, 塊々 = 尺.読む(話)
     記録 = {'ルビ': 0, '伸ばした': [], '削った括弧': [], '表で置換': []}
@@ -118,8 +162,8 @@ def 流す(話, 表, またぐ):
         if not 本文:
             continue
         出.append(変換(本文, 表, またぐ, 記録).strip())
-    文 = '\n\n'.join(x for x in 出 if x)
-    文 = re.sub(r'\n{3,}', '\n\n', 文)
+    出 = [re.sub(r'\n{3,}', '\n\n', x) for x in 出 if x]
+    文 = '\n\n\n'.join(出)       # ブロックの間は空行2つ（v4用に区別するため）
     return 道, 文, 記録
 
 
@@ -128,13 +172,18 @@ def main():
     表 = 読み表()
     またぐ = またぐ表()
     os.makedirs(出力, exist_ok=True)
+    os.makedirs(出力v4, exist_ok=True)
     print(f'読み表 {len(表)}件・助詞をまたぐ語 {len(またぐ)}件を読み込んだ\n')
-    総 = {'ルビ': 0, '伸': 0, '括弧': 0, '字': 0}
+    総 = {'ルビ': 0, '伸': 0, '括弧': 0, '字': 0, 'v4': 0}
     報告 = []
     for 話 in 話々:
         道, 文, 記 = 流す(話, 表, またぐ)
-        先 = os.path.join(出力, f'{話}.txt')
-        open(先, 'w', encoding='utf-8').write(文 + '\n')
+        普通 = re.sub(r'\n{3,}', '\n\n', 文)
+        open(os.path.join(出力, f'{話}.txt'), 'w', encoding='utf-8').write(普通 + '\n')
+        v4 = 間を入れる(文)
+        open(os.path.join(出力v4, f'{話}.txt'), 'w', encoding='utf-8').write(v4 + '\n')
+        総['v4'] += len(v4)
+        文 = 普通
         残 = len(re.findall(f'[{漢}]', 文))
         print(f'第{話}話  {len(文):5,}字  ルビ{記["ルビ"]:3d}件'
               f'（うち前へ伸ばした{len(記["伸ばした"]):2d}件）'
@@ -145,6 +194,7 @@ def main():
     print(f'\n合計  {総["字"]:,}字  ルビ{総["ルビ"]}件'
           f'（前へ伸ばした{総["伸"]}件）  削った括弧{総["括弧"]}件')
     print(f'✓ {出力} に書き出した')
+    print(f'✓ {出力v4} に間のタグ入りを書き出した  {総["v4"]:,}字（タグのぶん +{総["v4"]-総["字"]:,}字）')
     書く要確認(報告)
 
 
