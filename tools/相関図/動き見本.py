@@ -8,8 +8,9 @@
                                                                │
                                         ffmpeg で 絵の場所＋字幕＋相関図 を重ねる → MP4
 
-  $ python3 動き見本.py            # 第1話カット5（結婚の儀式）
-  $ python3 動き見本.py --強め --枚数=4   # 暗さ・光を強めた版を、最初の4枚（約12秒）だけ
+  $ python3 動き見本.py            # 第1話カット5（結婚の儀式）・強め（決定#94で標準）
+  $ python3 動き見本.py --枚数=4   # 最初の4枚（約14秒）だけ
+  $ python3 動き見本.py --弱め     # 最初の試作（暗幕40%・黒い枠・細い光）
 
   前提
     ・python3 生成.py 01 を先に動かしておく（.html/01/ ができる）
@@ -73,7 +74,7 @@ def 声を作る(文, 先):
     return 秒
 
 
-強め = '--強め' in sys.argv
+強め = '--弱め' not in sys.argv   # 決定#94：強めが標準
 枚数 = next((int(a.split('=')[1]) for a in sys.argv if a.startswith('--枚数=')), None)
 
 
@@ -123,7 +124,7 @@ def main():
         フ.append(f"[{前の}][{k+3}]overlay=0:0:enable='between(t,{x['始']},{x['終'] + 間})'[s{k}]")
         前の = f's{k}'
     フ.append(f'[{前の}]pad=1920:1080:0:0[左];[左][1]overlay=1248:0[v]')
-    先 = os.path.join(出力, '動き見本_第01話カット5_今話している神' + ('_強め' if 強め else '') + '.mp4')
+    先 = os.path.join(出力, '動き見本_第01話カット5_今話している神' + ('' if 強め else '_弱め') + '.mp4')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *入, '-filter_complex', ';'.join(フ),
                     '-map', '[v]', '-map', '2:a', '-c:v', 'libx264', '-pix_fmt', 'yuv420p',
                     '-crf', '20', '-c:a', 'aac', '-b:a', '160k', '-t', str(全長), 先], check=True)

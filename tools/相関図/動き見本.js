@@ -8,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 
 const 表 = JSON.parse(fs.readFileSync(process.argv[2], 'utf-8'));
-// 強め（--強め）：暗幕を濃く、枠も金色にし、光を大きく。切り替えの瞬間にぱっと光が広がる
+// 強め（標準・決定#94。--弱め で最初の試作）：暗幕を濃く、枠も金色にし、光を大きく。切り替えの瞬間にぱっと光が広がる
 const 強 = !!表.強め;
 const 移る秒 = 強 ? 0.2 : 0.3, 暗さ = 強 ? 0.68 : 0.4, 脈の周期 = 1.6;
 
