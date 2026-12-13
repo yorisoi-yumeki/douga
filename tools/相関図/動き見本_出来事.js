@@ -98,6 +98,30 @@ const 滑 = (x) => x * x * (3 - 2 * x);
       弧.style.strokeDasharray = 長; 弧.style.strokeDashoffset = 長;
       window.弧の長さ = 長;
     }
+    // 死ぬ：枠の上に赤いバツ印（白い縁つき）を、1本ずつ素早く描く
+    if (指.種類 === '死ぬ') {
+      const r = 神[指.神[0]].前.枠, m = 34;
+      const 線 = [[r.x + m, r.y + m, r.x + r.w - m, r.y + r.h - m], [r.x + r.w - m, r.y + m, r.x + m, r.y + r.h - m]];
+      const path = (id, [x1, y1, x2, y2], 幅, 色) =>
+        `<path id="${id}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M${x1},${y1} L${x2},${y2}"
+          stroke="${色}" stroke-width="${幅}" stroke-linecap="round" fill="none"/>`;
+      document.body.insertAdjacentHTML('beforeend',
+        `<svg id="バツ" width="${W}" height="${H}" style="position:absolute;left:0;top:0;z-index:24;pointer-events:none;opacity:0">
+          ${path('白1', 線[0], 34, '#FFFFFF')}${path('白2', 線[1], 34, '#FFFFFF')}
+          ${path('赤1', 線[0], 20, '#D7003A')}${path('赤2', 線[1], 20, '#D7003A')}
+        </svg>`);
+    }
+
+    // 名前が変わる：変わる前の名前（オオナムヂ・大穴牟遅神）を前の図に出しておく
+    if (指.種類 === '名前が変わる') {
+      const 前g = 神[指.神[0]].前;
+      const 名0 = 前g.名[0];
+      const 小0 = 前g.中.find((e) => e.matches('.縦小'));
+      名0.textContent = 'オオナムヂ';
+      小0.textContent = '大穴牟遅神';
+      小0.style.height = '160px';   // 5字ぶんの高さ（ないと名前の列にかぶる）
+    }
+
     window.場 = { 神, 前, 後, 部品, 光前後: Object.values(神).flatMap((g) => [g.光前, g.光後]) };
   }, 指);
 
@@ -125,16 +149,31 @@ const 滑 = (x) => x * x * (3 - 2 * x);
 
       if (種 === '死ぬ') {
         const g = 場.神[指.神[0]];
-        const p抜 = 間(t, 起 + 0.3, 起 + 2.2), p札 = 間(t, 起 + 1.8, 起 + 3.0);
-        光値[指.神[0]].前 = 1 - 滑(間(t, 起, 起 + 0.5));        // ① 光がふっと消える
-        幕 = 1 - 滑(間(t, 起, 起 + 0.6));
-        動かす(g.前.中, { opacity: 1 - 滑(p抜), filter: `grayscale(${滑(間(t, 起 + 0.1, 起 + 1.0))})` });   // ② 色が抜ける
+        const 十 = (id, a, b) => document.getElementById(id).style.strokeDashoffset = 1 - 滑(間(t, a, b));
+        // ① 枠の上にバツ印が、左上→右下、右上→左下の順に素早く描かれる
+        const バツ = document.getElementById('バツ');
+        バツ.style.opacity = t >= 起 ? 1 : 0;
+        for (const id of ['白1', '赤1']) 十(id, 起, 起 + 0.3);
+        for (const id of ['白2', '赤2']) 十(id, 起 + 0.3, 起 + 0.6);
+        // ② バツが入った瞬間、カードが小さく揺れる
+        const 揺 = t > 起 && t < 起 + 0.6 ? 7 * Math.sin(55 * (t - 起)) * (1 - (t - 起) / 0.6) : 0;
+        g.前.中.forEach((e) => (e.style.transform = `translateX(${揺}px)`));
+        g.光前.style.transform = `translateX(${揺}px)`;
+        // ③ バツのあと、光がぱっと消え、色が抜けて輪郭だけになる
+        光値[指.神[0]].前 = 1 - 滑(間(t, 起 + 0.6, 起 + 1.1));
+        幕 = 1 - 滑(間(t, 起 + 0.6, 起 + 1.2));
+        const p抜 = 間(t, 起 + 1.0, 起 + 2.4), p札 = 間(t, 起 + 2.0, 起 + 3.2);
+        g.前.中.forEach((e) => {
+          e.style.opacity = 1 - 滑(p抜);
+          e.style.filter = `grayscale(${滑(p抜)})`;
+        });
         g.後.中.forEach((e) => {
           const 札 = g.後.札.includes(e);
           e.style.opacity = 札 ? 滑(p札) : 滑(p抜);
-          e.style.filter = 札 ? `blur(${6 * (1 - 滑(p札))}px)` : 'none';                          // ③ 札がにじんで出る
+          e.style.filter = 札 ? `blur(${6 * (1 - 滑(p札))}px)` : 'none';
         });
-        動かす(g.前.線, { opacity: 1 - 0.55 * 滑(間(t, 起 + 1.0, 起 + 2.5)) });                    // ④ 線が薄くなる
+        動かす(g.前.線, { opacity: 1 - 0.55 * 滑(間(t, 起 + 1.2, 起 + 2.6)) });
+        // バツは最後まで残す（死んだ、の印）
       }
 
       if (種 === '流される') {
@@ -195,19 +234,19 @@ const 滑 = (x) => x * x * (3 - 2 * x);
 
       if (種 === '名前が変わる') {
         const 名 = 指.神[0], g = 場.神[名];
-        const p = 滑(間(t, 起, 起 + 0.6)), 弾 = t > 起 ? Math.exp(-(t - 起) / 0.45) : 0;
-        光値[名].前 = 1 - p; 光値[名].後 = p; 光値[名].弾 = 弾;
-        // 前は後が出きるまで残す（同時に薄くすると、途中で枠ごと透けて見えるため）
-        g.前.中.forEach((e) => (e.style.opacity = p < 1 ? 1 : 0));
+        // ① 変わる前（オオナムヂ）が光る → ② 金色の光とともに、新しい名（オオクニヌシ）へ溶け替わる
+        const p = 滑(間(t, 起 + 0.5, 起 + 1.1));
+        const 弾 = t > 起 + 0.5 ? Math.exp(-(t - 起 - 0.5) / 0.4) : 0;
+        光値[名].前 = t < 起 + 0.5 ? 1 : 1 - p;
+        光値[名].後 = p; 光値[名].弾 = 弾;
+        const ぼけ = 10 * Math.sin(Math.PI * p);
+        g.前.中.forEach((e) => { e.style.opacity = 1 - p; e.style.filter = `blur(${ぼけ}px)`; });
         g.後.中.forEach((e) => {
-          e.style.opacity = p;
+          e.style.opacity = p; e.style.filter = `blur(${ぼけ}px)`;
           if (g.後.札.includes(e)) {
-            const r = g.後.枠;
-            e.style.transformOrigin = '0 50%';
-            e.style.transform = `scale(${1 + 0.45 * 弾})`;
+            e.style.transform = `scale(${1 + 0.35 * 弾})`;
             e.style.boxShadow = `0 0 ${8 + 30 * 弾}px rgba(255,200,60,${Math.min(1, 0.4 + 弾)})`;
           }
-          if (g.後.名.includes(e)) e.style.textShadow = `0 0 ${20 * 弾}px rgba(255,220,100,${弾})`;
         });
       }
 
