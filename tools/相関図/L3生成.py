@@ -111,7 +111,8 @@ def 作る(案, 強調, 書体css, 出す=None):
                     f'box-sizing:border-box;z-index:2"></div>')
                 continue
             系 = 設定['系統'][nd['系統']]
-            字 = 字の大きさ(nd['名'])
+            表名 = nd.get('表示名', nd['名']); 表小 = nd.get('表示小', nd.get('小'))
+            字 = 字の大きさ(表名)
             破線 = ';border-style:dashed' if nd.get('まとめ') else ''
             部品.append(
                 f'<div style="position:absolute;left:{x}px;top:{y}px;'
@@ -123,14 +124,14 @@ def 作る(案, 強調, 書体css, 出す=None):
                 f'width:{枠幅}px;text-align:center;z-index:3;'
                 f'font-family:\'{書["ゴシック"]}\',sans-serif;'
                 f'font-weight:{書["神名太さ"]};font-size:{字}px;line-height:1;'
-                f'color:{系["文字"]}">{nd["名"]}</div>')
-            if nd.get('小'):
+                f'color:{系["文字"]}">{表名}</div>')
+            if 表小:
                 部品.append(
                     f'<div style="position:absolute;left:{x}px;top:{y+14+字+10}px;'
                     f'width:{枠幅}px;text-align:center;z-index:3;'
                     f'font-family:\'{書["明朝"]}\',serif;'
                     f'font-weight:{書["漢字太さ"]};font-size:{漢字字}px;line-height:1;'
-                    f'color:{系["文字"]}">{nd["小"]}</div>')
+                    f'color:{系["文字"]}">{表小}</div>')
 
     # ── 強調枠（今日の話はここ）────────────────────────
     強 = 設定['強調枠']
@@ -185,11 +186,18 @@ def 主な処理(選ぶ=None, 話ごと=False):
         案 = d['案']['強']
         出す = set()
         os.makedirs(os.path.join(出力, '話'), exist_ok=True)
+        表示 = {}
         for 話 in sorted(d['話ごと']):
             v = d['話ごと'][話]
             出す |= set(v['加わる'])
+            表示.update(v.get('表示', {}))   # その回から名前が変わる人物（同じ人として描く）
+            案表 = json.loads(json.dumps(案))
+            for 行 in 案表['行']:
+                for nd in 行:
+                    if nd['名'] in 表示:
+                        nd['表示名'] = 表示[nd['名']]['名']; nd['表示小'] = 表示[nd['名']].get('小')
             h = os.path.join(一時, f'話{話}.html')
-            open(h, 'w', encoding='utf-8').write(作る(案, v['強調'], 書体css, set(出す)))
+            open(h, 'w', encoding='utf-8').write(作る(案表, v['強調'], 書体css, set(出す)))
             指示.append({'html': h, 'png': os.path.join(出力, '話', f'{話}.png')})
             print(f'✓ 第{話}話　出す{len(出す):2d}枠　強調 {"・".join(v["強調"])}')
         案々 = {}
