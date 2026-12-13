@@ -64,7 +64,7 @@ const 滑 = (x) => x * x * (3 - 2 * x);
     };
     const 神 = {};
     for (const 名 of 指.神) {
-      const a = 組(前, 名), b = 組(後, 名) || a;
+      const a = 組(前, 名), b = 組(後, 指.後の名 || 名) || a;
       神[名] = { 前: a, 後: b, 光前: 光枠(a.枠), 光後: 光枠(b.枠) };
     }
     const 全 = [...部品(前), ...部品(後)].map((e) => e.getBoundingClientRect()).filter((b) => b.width > 0);
@@ -112,14 +112,13 @@ const 滑 = (x) => x * x * (3 - 2 * x);
         </svg>`);
     }
 
-    // 名前が変わる：変わる前の名前（オオナムヂ・大穴牟遅神）を前の図に出しておく
+    // 名前が変わる：画面全体を朱色の幕が包み、その色が少し残る（神の名が与えられた合図）
     if (指.種類 === '名前が変わる') {
-      const 前g = 神[指.神[0]].前;
-      const 名0 = 前g.名[0];
-      const 小0 = 前g.中.find((e) => e.matches('.縦小'));
-      名0.textContent = 'オオナムヂ';
-      小0.textContent = '大穴牟遅神';
-      小0.style.height = '160px';   // 5字ぶんの高さ（ないと名前の列にかぶる）
+      const 幕 = document.createElement('div');
+      幕.id = '朱幕';
+      幕.style.cssText = `position:absolute;left:0;top:0;width:${W}px;height:${H}px;z-index:25;
+        background:#D7003A;opacity:0;pointer-events:none`;
+      document.body.appendChild(幕);
     }
 
     window.場 = { 神, 前, 後, 部品, 光前後: Object.values(神).flatMap((g) => [g.光前, g.光後]) };
@@ -234,8 +233,11 @@ const 滑 = (x) => x * x * (3 - 2 * x);
 
       if (種 === '名前が変わる') {
         const 名 = 指.神[0], g = 場.神[名];
-        // ① 変わる前（オオナムヂ）が光る → ② 金色の光とともに、新しい名（オオクニヌシ）へ溶け替わる
+        // ① 変わる前の名（オオナムヂ）が光って出ている
+        // ② 「大国主神となれ」の後、朱色の幕が画面全体を包み（色が変わる）、
+        //    名前が溶け替わる。幕は薄く残り、画面の色が変わったままになる
         const p = 滑(間(t, 起 + 0.5, 起 + 1.1));
+        const 幕 = 滑(間(t, 起 + 0.3, 起 + 0.9)) * (1 - 0.45 * 滑(間(t, 起 + 1.1, 起 + 1.9)));
         const 弾 = t > 起 + 0.5 ? Math.exp(-(t - 起 - 0.5) / 0.4) : 0;
         光値[名].前 = t < 起 + 0.5 ? 1 : 1 - p;
         光値[名].後 = p; 光値[名].弾 = 弾;
@@ -248,6 +250,8 @@ const 滑 = (x) => x * x * (3 - 2 * x);
             e.style.boxShadow = `0 0 ${8 + 30 * 弾}px rgba(255,200,60,${Math.min(1, 0.4 + 弾)})`;
           }
         });
+        document.getElementById('朱幕').style.opacity = 0.4 * 幕;
+        document.getElementById('朱幕').style.background = '#D7003A';
       }
 
       // 光枠と暗幕を反映
