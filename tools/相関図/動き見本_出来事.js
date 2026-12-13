@@ -233,25 +233,29 @@ const 滑 = (x) => x * x * (3 - 2 * x);
 
       if (種 === '名前が変わる') {
         const 名 = 指.神[0], g = 場.神[名];
-        // ① 変わる前の名（オオナムヂ）が光って出ている
-        // ② 「大国主神となれ」の後、朱色の幕が画面全体を包み（色が変わる）、
-        //    名前が溶け替わる。幕は薄く残り、画面の色が変わったままになる
-        const p = 滑(間(t, 起 + 0.5, 起 + 1.1));
-        const 幕 = 滑(間(t, 起 + 0.3, 起 + 0.9)) * (1 - 0.45 * 滑(間(t, 起 + 1.1, 起 + 1.9)));
-        const 弾 = t > 起 + 0.5 ? Math.exp(-(t - 起 - 0.5) / 0.4) : 0;
-        光値[名].前 = t < 起 + 0.5 ? 1 : 1 - p;
-        光値[名].後 = p; 光値[名].弾 = 弾;
-        const ぼけ = 10 * Math.sin(Math.PI * p);
-        g.前.中.forEach((e) => { e.style.opacity = 1 - p; e.style.filter = `blur(${ぼけ}px)`; });
-        g.後.中.forEach((e) => {
-          e.style.opacity = p; e.style.filter = `blur(${ぼけ}px)`;
-          if (g.後.札.includes(e)) {
-            e.style.transform = `scale(${1 + 0.35 * 弾})`;
-            e.style.boxShadow = `0 0 ${8 + 30 * 弾}px rgba(255,200,60,${Math.min(1, 0.4 + 弾)})`;
-          }
+        // ① 変わる前のカード（オオナムヂ）が光って出ている
+        // ② 「大国主神となれ」の後、新しいカード（オオクニヌシ）が上から重なるように降りてくる。
+        //    少し大きく出て、すっと収まる。下のカードは暗くなって後ろに退く
+        const 降 = 滑(間(t, 起 + 0.4, 起 + 1.1));
+        const 収 = 1 - 0.1 * (1 - 滑(間(t, 起 + 1.1, 起 + 1.6)));
+        const 大 = (1 - 降) * 0.12;
+        const 弾 = t > 起 + 0.4 ? Math.exp(-(t - 起 - 0.4) / 0.4) : 0;
+        光値[名].前 = t < 起 + 0.4 ? 1 : 1 - 降 * 0.8;
+        光値[名].後 = 降; 光値[名].弾 = 弾;
+        g.前.中.forEach((e) => {
+          e.style.opacity = 1 - 0.65 * 降;
+          e.style.filter = `brightness(${1 - 0.4 * 降})`;
+          e.style.transform = `scale(${1 - 0.02 * 降})`;
         });
-        document.getElementById('朱幕').style.opacity = 0.4 * 幕;
-        document.getElementById('朱幕').style.background = '#D7003A';
+        g.後.中.forEach((e) => {
+          const 札 = g.後.札.includes(e);
+          e.style.opacity = 降;
+          e.style.filter = 'none';
+          e.style.transformOrigin = '50% 50%';
+          e.style.transform = `translateY(${-70 * (1 - 降)}px) scale(${(1 + 大) * 収})`;
+          if (札) e.style.boxShadow = `0 0 ${8 + 30 * 弾}px rgba(255,200,60,${Math.min(1, 0.4 + 弾)})`;
+        });
+        document.getElementById('朱幕').style.opacity = 0.4 * 滑(間(t, 起 + 0.3, 起 + 0.9)) * (1 - 0.45 * 滑(間(t, 起 + 1.1, 起 + 1.9)));
       }
 
       // 光枠と暗幕を反映
