@@ -88,7 +88,8 @@ def 字に分ける(段落, またぐ, 記録):
     #   ※くしふる神社（槵触神社）は残さない。「槵」が字幕の書体に無く、細い別の書体で出るため
     def 括弧(m):
         中 = m.group(1)
-        if re.fullmatch(f'[{かな}]+', 中) or re.search(r'[県市区町村]$', 中):
+        # ※で始まる丸括弧＝ほかの説などの補足。字幕にだけ出す（決定#106❽・2026年12月19日）
+        if re.fullmatch(f'[{かな}]+', 中) or re.search(r'[県市区町村]$', 中) or 中.startswith('※'):
             return m.group(0)
         return ''
     t = re.sub(r'（([^（）]*)）', 括弧, t)
