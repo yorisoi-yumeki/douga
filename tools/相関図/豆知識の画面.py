@@ -38,11 +38,15 @@ def 書体を取る(字):
 def 字幕を読む(話, 神社=False):
     """豆知識（または、その直前の神社紹介）のブロックの字幕を [{枚, 文, 読み}] で返す。"""
     枚々 = json.load(open(os.path.join(字幕の所, 'データ', f'{話}.json'), encoding='utf-8'))['枚']
+    発音 = json.load(open(os.path.join(本.根, 'tools', '音声', '読みの範囲.json'), encoding='utf-8'))['発音']
+    def 読みにする(t):
+        for 語, 音 in 発音.items(): t = t.replace(語, 音)
+        return t
     文 = lambda u, 読む: ''.join((c.get('ルビ') if 読む else None) or c['字'] for l in u['行'] for c in l)
     頭 = next(i for i, u in enumerate(枚々) if '豆知識の時間' in 文(u, False))
     if 神社:
         頭 -= 1
-    return [{'枚': i + 1, '文': 文(u, False), '読み': 文(u, True)} for i, u in enumerate(枚々) if u['ブロック'] == 枚々[頭]['ブロック']]
+    return [{'枚': i + 1, '文': 文(u, False), '読み': 読みにする(文(u, True))} for i, u in enumerate(枚々) if u['ブロック'] == 枚々[頭]['ブロック']]
 
 
 def 場所を探す(語り, 語, 前):
@@ -115,7 +119,7 @@ def main():
              '使う神': sorted(set(b['神'] + [e['神'] for _, e in b['絵札']])), '札': [[時(c), 名] for c, 名 in b['札']],
              '絵札': [{**e, '出': 時(c)} for c, e in b['絵札']],
              '語り': [{x: u[x] for x in ('始', '終', '文')} for u in 語り[a:z] if 始 - 0.01 <= u['始'] < 終]}
-        for x in ('足す',):
+        for x in ('足す', '並び'):
             if x in b: s[x] = b[x]
         if '光る線' in b:
             s['光る線'] = {'番': b['光る線']['番'], '出': 時(場所を探す(語り, b['光る線']['出'], b['始'][2]))}

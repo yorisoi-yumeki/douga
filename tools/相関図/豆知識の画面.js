@@ -165,7 +165,10 @@ function 下ごしらえ(設定) {
     題.textContent = 場.題;
     const 札 = 作る(`position:absolute;z-index:6;right:730px;top:28px;font:700 26px/44px ${角};color:#fff;border-radius:8px;padding:0 16px`, 面);
 
-    const n = 場.絵札.length, 高 = [744, 365, 238][n - 1], 隔 = [0, 379, 253][n - 1];
+    // 絵から絵へつなぐ（新嘗祭 → 勤労感謝の日 など）ときは、矢印と言葉を置くすき間を空ける
+    const つなぐ = 場.絵札.some((e) => e.から);
+    const n = 場.絵札.length, 高 = (つなぐ ? [744, 338, 208] : [744, 365, 238])[n - 1], 隔 = (つなぐ ? [0, 406, 268] : [0, 379, 253])[n - 1];
+    const 親番 = 場.絵札.map((e) => 場.絵札.findIndex((v) => v.名 === e.から)), 後親 = 親番.map((p, i) => p > i);
     const 絵札 = 場.絵札.map((e, i) => {
       const d = 作る(`position:absolute;overflow:hidden;border-radius:18px;box-sizing:border-box;border:5px solid ${金};z-index:${10 + i};background:#000`, 面);
       const c = document.createElement('canvas'); c.width = 1146; c.height = 744;
@@ -176,34 +179,49 @@ function 下ごしらえ(設定) {
       字.innerHTML = `<div style="font:700 30px/36px ${角};letter-spacing:.2em">${e.読み}</div>
         <div style="font:900 ${大}px/${Math.round(大 * 1.08)}px ${明}">${e.名}</div><div style="font:700 34px/46px ${角};margin-top:6px">${e.説明}</div>`;
       d.append(c, 字);
-      return { d, g: c.getContext('2d'), 字, e, 段: { t: 92 + i * 隔, h: 高 } };
+      const 位 = 場.並び ? 場.並び.indexOf(e.名) : i, 段 = { t: 92 + 位 * 隔, h: 高 };
+      // 前に出た絵からつながる絵は、元の絵とつなぎの矢印を隠さない大きさで出す
+      const p = 親番[i], 親位 = p < 0 ? -1 : 場.並び ? 場.並び.indexOf(場.絵札[p].名) : p;
+      const 大枠 = p < 0 || p > i ? { t: 92, h: 744 } : 位 > 親位 && !場.絵札.some((_, k) => k < i && (場.並び ? 場.並び.indexOf(場.絵札[k].名) : k) > 位) ? { t: 段.t, h: 836 - 段.t } : 段;
+      return { d, g: c.getContext('2d'), 字, e, 段, 大: 大枠 };
     });
 
     // 矢印：順番をすべて試して、いちばん交わらない道筋を選ぶ
     const 元 = 場.絵札.map((e) => { const k = 枠々.find((v) => v.神 === e.神); return k; });
     const 画面枠 = 枠々.map((k) => ({ ...k, l: k.l + X0, r: k.r + X0 }));
     let 良 = null;
-    順列(場.絵札.map((_, i) => i)).forEach((順) => {
+    順列(場.絵札.map((_, i) => i).filter((i) => 親番[i] < 0 || 後親[i])).forEach((順) => {
       const 出 = [], 既 = []; let 計 = 0;
       順.forEach((i) => { const q = 道を探す(画面枠[枠々.indexOf(元[i])], 絵札[i].段.t + 高 / 2, 画面枠, 既); 既.push(q); 出[i] = q; 計 += q.費 ** 2; });
       if (!良 || 計 < 良.計) 良 = { 計, 出 };
     });
     面.insertAdjacentHTML('beforeend', `<svg width="1920" height="1080" style="position:absolute;left:0;top:0;z-index:30">
-      ${良.出.map(({ 点 }) => { const y = 点[点.length - 1][1], d = 丸角(点, 16); return `<g class="矢">
+      ${場.絵札.map((_, i) => { if (!良.出[i]) return '<g class="矢"></g>'; const { 点 } = 良.出[i]; const y = 点[点.length - 1][1], d = 丸角(点, 16); return `<g class="矢">
         <path d="${d}" fill="none" stroke="#231815" stroke-width="16" pathLength="1"/><path d="${d}" fill="none" stroke="${金}" stroke-width="9" pathLength="1"/>
         <path class="先" d="M1178,${y}l30,-20v40z" fill="${金}" stroke="#231815" stroke-width="4" stroke-linejoin="round"/></g>`; }).join('')}</svg>`);
     const 矢 = [...面.querySelectorAll('.矢')];
+    // つなぎの矢印：元の絵のふちから次の絵のふちへ、まっすぐ伸びる
+    const つなぎ = 絵札.map((c, i) => {
+      if (親番[i] < 0) return null;
+      const 親 = 絵札[親番[i]], 下へ = c.段.t > 親.段.t, 上端 = (下へ ? 親 : c).段.t + 高, 間隔 = 隔 - 高;
+      const d = 作る(`position:absolute;z-index:15;left:300px;top:${上端 - 14}px;height:${間隔 + 28}px;white-space:nowrap`, 面), H = 間隔 + 28;
+      d.innerHTML = `<svg width="60" height="${H}" style="position:absolute;left:0;top:0;overflow:visible;${下へ ? '' : 'transform:scaleY(-1)'}">
+        <path d="M20,0V${H - 32}H4L30,${H}L56,${H - 32}H40V0Z" fill="${金}" stroke="#231815" stroke-width="5" stroke-linejoin="round"/></svg>
+        <div style="position:absolute;left:72px;top:${H / 2 - 23}px;font:700 32px/46px ${角};color:#231815;background:${金};border-radius:23px;padding:0 22px">${c.e.つなぎ || ''}</div>`;
+      return { d, 下へ, 出: 後親[i] ? null : c.e.出 };
+    });
 
     // 時刻：最初の場面だけ相関図が中央に戻り、最初の絵が出る前に右へ寄る
     const 出 = 場.絵札.map((e) => e.出);
     const 収 = 出.map((_, k) => (k < n - 1 ? 出[k + 1] - 0.1 : Math.min(出[k] + 3.6, 場.終 - 1)));
     const 寄 = 場.中央から ? 場.寄る : -9;
+    つなぎ.forEach((v, i) => { if (v && v.出 === null) v.出 = 収[親番[i]] + 0.45; });
     // 光らせる神：場面の神 → 絵札の神。語りに名前が出たら、その神
     const 光 = [{ t: 場.始 - 0.1, 神: 場.神 }];
     場.語り.forEach((u) => { if (場.絵札.some((e) => e.出 > u.始 - 0.05 && e.出 < u.終)) return; const 出た = 使う.map((k) => k.神).filter((s) => u.文.includes(s)); if (出た.length) 光.push({ t: u.始, 神: 出た }); });
     場.絵札.forEach((e) => 光.push({ t: e.出 - 0.05, 神: [e.神] }));
     光.sort((a, b) => a.t - b.t);
-    return { 場, 図, 面, 題, 札, 絵札, 矢, 使う, 穴, 枠, 金線, 出, 収, 寄, 光, 幕: 図.querySelector('.暗幕'), n };
+    return { 場, 図, 面, 題, 札, 絵札, 矢, つなぎ, 親番, 後親, 使う, 穴, 枠, 金線, 出, 収, 寄, 光, 幕: 図.querySelector('.暗幕'), n };
   };
   const 組 = 設定.場面.map(組む);
   const 絵を描く = (c, t, h, 縮) => {
@@ -258,18 +276,25 @@ function 下ごしらえ(設定) {
       // 矢印と絵札（絵が1枚だけなら、大きいまま残す）
       s.絵札.forEach((c, k) => {
         const 伸 = 滑(間(t, s.出[k], s.出[k] + 0.45)), 現 = 間(t, s.出[k] + 0.38, s.出[k] + 0.75);
-        const 縮 = s.n > 1 ? 滑(間(t, s.収[k], s.収[k] + 0.4)) : 0, h = 混(744, c.段.h, 縮);
-        const 線 = s.矢[k].querySelectorAll('path');
+        const 縮 = c.大.h === c.段.h ? 1 : s.n > 1 ? 滑(間(t, s.収[k], s.収[k] + 0.4)) : 0, h = 混(c.大.h, c.段.h, 縮);
+        const 線 = s.矢[k].querySelectorAll('path'), つ = s.つなぎ[k];
+        if (つ) {
+          const x = 滑(間(t, つ.出, つ.出 + 0.4));
+          つ.d.style.opacity = x > 0 ? 1 : 0; つ.d.style.clipPath = つ.下へ ? `inset(-10px -900px ${(1 - x) * 100}% -10px)` : `inset(${(1 - x) * 100}% -900px -10px -10px)`;
+        }
+        if (線.length) {
         [線[0], 線[1]].forEach((p) => p.setAttribute('stroke-dasharray', `${伸} 2`));
         s.矢[k].style.display = 伸 > 0 ? '' : 'none';
         線[2].style.opacity = 伸 > 0.97 ? 1 : 0;
+        if (s.後親[k]) s.矢[k].style.opacity = 1 - 間(t, s.出[s.親番[k]] - 0.05, s.出[s.親番[k]] + 0.25);   // 元の絵が出たら、神からの矢印は元の絵へゆずる
+        }
         c.d.style.display = 現 > 0 ? '' : 'none';
         if (現 <= 0) return;
-        const 弾 = 1 + 2.7 * Math.pow(現 - 1, 3) + 1.7 * Math.pow(現 - 1, 2), y = 混(92, c.段.t, 縮);
+        const 弾 = 1 + 2.7 * Math.pow(現 - 1, 3) + 1.7 * Math.pow(現 - 1, 2), y = 混(c.大.t, c.段.t, 縮);
         Object.assign(c.d.style, { left: '44px', top: y + 'px', width: '1146px', height: h + 'px', opacity: Math.min(1, 現 * 2), zIndex: 縮 < 1 ? 20 : 10,
           transformOrigin: `100% ${((c.段.t + c.段.h / 2 - y) / h) * 100}%`, transform: `scale(${混(0.3, 1, 弾)})`,
           boxShadow: `0 0 ${20 + 14 * 脈}px rgba(255,190,50,.5)` });
-        const 小 = s.n === 2 ? 1 : 0.92;
+        const 小 = s.n === 2 ? 1 : s.つなぎ.some(Boolean) ? 0.82 : 0.92;
         c.字.style.bottom = `${混(26, 12, 縮)}px`; c.字.style.transform = `scale(${混(1.12, 小, 縮)})`;
         絵を描く(c, t, h, 縮);
       });
