@@ -61,7 +61,7 @@
  },
  {
   "種類": "場面",
-  "番": "01-1",
+  "番": "01",
   "名": "カット1",
   "日": "炎の明かりに浮かぶイザナミの横顔。やけどは描かない",
   "型": "暗い",
@@ -73,18 +73,6 @@
  },
  {
   "種類": "場面",
-  "番": "01-2",
-  "名": "カット1",
-  "日": "泣き伏すイザナギ",
-  "型": "感情",
-  "比率": "5:4",
-  "参照": [
-   "イザナギ"
-  ],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, simple pale background, ample negative space, soft diffused daylight, no text. Character (same face, hair and clothes as reference image 1): man in his late thirties, black hair tied in two large loops at the sides of the head, short chin beard, undyed hemp tunic with tube sleeves, indigo trousers, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Scene: the man kneeling and bent forward with his face half hidden behind his sleeve, weeping, tears on his cheek, shoulders hunched in grief, muted desaturated colors, he is alone. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
- },
- {
-  "種類": "場面",
   "番": "02-1",
   "名": "カット2",
   "日": "天と地が分かれる情景",
@@ -92,16 +80,6 @@
   "比率": "5:4",
   "参照": [],
   "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, flat simplified background, few large shapes, no fine detail, ample negative space, soft diffused daylight, no text. Scene: the beginning of the world, bright clear mist rising upward and dark heavy mist sinking downward, a single glowing horizon line opening between them, no people, no land, no sun. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
- },
- {
-  "種類": "場面",
-  "番": "02-2",
-  "名": "カット2",
-  "日": "まんなかで光り、消えていく点（目に見えない神）",
-  "型": "暗い",
-  "比率": "5:4",
-  "参照": [],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, simple dark background, ample negative space, dim soft light, no text. Scene: one small soft point of white light exactly in the center of a vast quiet dark blue emptiness, faint rings of light fading away around it, no people, no planets, no galaxy. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
  },
  {
   "種類": "場面",
@@ -125,19 +103,6 @@
  },
  {
   "種類": "場面",
-  "番": "02-5",
-  "名": "カット2",
-  "日": "天の浮橋に立つ二柱",
-  "型": "遠景",
-  "比率": "5:4",
-  "参照": [
-   "イザナギ",
-   "イザナミ"
-  ],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, flat simplified background, few large shapes, no fine detail, ample negative space, soft diffused daylight, no text. Character 1 (same face, hair and clothes as reference image 1): man in his late thirties, black hair tied in two large loops at the sides of the head, short chin beard, undyed hemp tunic with tube sleeves, indigo trousers, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Character 2 (same face, hair and clothes as reference image 2): woman in her early thirties, black hair gathered up with a single gold comb, undyed hemp poncho-style robe with a hole for the head, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Scene: the man and the woman standing side by side on a floating bridge made of pale clouds high in the sky, looking down at a misty sea far below, both seen from the front at a slight distance. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
- },
- {
-  "種類": "場面",
   "番": "03",
   "名": "カット3",
   "日": "天の浮橋から天沼矛を下ろし、海をかき混ぜる二柱（俯瞰）",
@@ -147,7 +112,7 @@
    "イザナギ",
    "イザナミ"
   ],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, flat simplified background, few large shapes, no fine detail, ample negative space, soft diffused daylight, no text. Character 1 (same face, hair and clothes as reference image 1): man in his late thirties, black hair tied in two large loops at the sides of the head, short chin beard, undyed hemp tunic with tube sleeves, indigo trousers, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Character 2 (same face, hair and clothes as reference image 2): woman in her early thirties, black hair gathered up with a single gold comb, undyed hemp poncho-style robe with a hole for the head, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Scene: bird's-eye view, the man and the woman on a floating bridge of clouds together holding one long ancient spear decorated with jade beads, its tip lowered into the sea far below, a large slow whirlpool turning around the tip. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
+  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, flat simplified background, few large shapes, no fine detail, ample negative space, soft diffused daylight, no text. Character 1 (same face, hair and clothes as reference image 1): man in his late thirties, black hair tied in two large loops at the sides of the head, short chin beard, undyed hemp tunic with tube sleeves, indigo trousers, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Character 2 (same face, hair and clothes as reference image 2): woman in her early thirties, black hair gathered up with a single gold comb, undyed hemp poncho-style robe with a hole for the head, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Scene: high angle view, the man and the woman seen large in the upper half, on a floating bridge of clouds, together holding one long ancient spear decorated with jade beads, its tip lowered into the sea below, a large slow whirlpool turning around the tip. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
  },
  {
   "種類": "場面",
@@ -166,14 +131,14 @@
   "種類": "場面",
   "番": "05",
   "名": "カット5",
-  "日": "柱を逆方向から回り、出会う二柱（イザナミが先に声をかける）",
+  "日": "柱を逆方向から回り、出会う二柱（カット8でも使うので、どちらが話しているかは決めない）",
   "型": "通常",
   "比率": "5:4",
   "参照": [
    "イザナギ",
    "イザナミ"
   ],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, simple pale background, ample negative space, soft diffused daylight, no text. Character 1 (same face, hair and clothes as reference image 1): man in his late thirties, black hair tied in two large loops at the sides of the head, short chin beard, undyed hemp tunic with tube sleeves, indigo trousers, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Character 2 (same face, hair and clothes as reference image 2): woman in her early thirties, black hair gathered up with a single gold comb, undyed hemp poncho-style robe with a hole for the head, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Scene: a huge plain wooden pillar in the center, the woman stepping out from behind it on one side and the man from the other side, the two meeting face to face, the woman speaking first with a gentle smile, the man listening with his mouth closed, fully clothed, soft warm light. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
+  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, simple pale background, ample negative space, soft diffused daylight, no text. Character 1 (same face, hair and clothes as reference image 1): man in his late thirties, black hair tied in two large loops at the sides of the head, short chin beard, undyed hemp tunic with tube sleeves, indigo trousers, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Character 2 (same face, hair and clothes as reference image 2): woman in her early thirties, black hair gathered up with a single gold comb, undyed hemp poncho-style robe with a hole for the head, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Scene: a huge plain wooden pillar in the center, the woman stepping out from behind it on one side and the man from the other side, the two meeting face to face, both with a gentle smile and closed mouths, fully clothed, soft warm light. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
  },
  {
   "種類": "場面",
@@ -197,19 +162,6 @@
  },
  {
   "種類": "場面",
-  "番": "08",
-  "名": "カット8",
-  "日": "やり直す二柱（今度はイザナギが先に声をかける）",
-  "型": "通常",
-  "比率": "5:4",
-  "参照": [
-   "イザナギ",
-   "イザナミ"
-  ],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, simple pale background, ample negative space, soft diffused daylight, no text. Character 1 (same face, hair and clothes as reference image 1): man in his late thirties, black hair tied in two large loops at the sides of the head, short chin beard, undyed hemp tunic with tube sleeves, indigo trousers, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Character 2 (same face, hair and clothes as reference image 2): woman in her early thirties, black hair gathered up with a single gold comb, undyed hemp poncho-style robe with a hole for the head, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Scene: in front of a huge plain wooden pillar, the man speaking first with one hand slightly raised toward the woman, the woman listening with her mouth closed and a gentle smile, the two facing each other, fully clothed, clear morning light. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
- },
- {
-  "種類": "場面",
   "番": "09",
   "名": "カット9",
   "日": "島が浮かぶ前の海と霧（島の形はプログラムで正確に重ねる）",
@@ -220,53 +172,23 @@
  },
  {
   "種類": "場面",
-  "番": "10",
-  "名": "カット10",
-  "日": "瀬戸内の小島",
-  "型": "遠景",
-  "比率": "5:4",
-  "参照": [],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, flat simplified background, few large shapes, no fine detail, ample negative space, soft diffused daylight, no text. Scene: bird's-eye view, six small green islands scattered on a calm inland sea, soft haze, gentle afternoon light, no buildings, no bridges, no ships, no people. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
- },
- {
-  "種類": "場面",
   "番": "11-1",
   "名": "カット11",
-  "日": "神が宿る情景①　住まい",
+  "日": "神が宿る情景①　海と河口、風に揺れる木",
   "型": "遠景",
   "比率": "5:4",
   "参照": [],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, flat simplified background, few large shapes, no fine detail, ample negative space, soft diffused daylight, no text. Scene: an ancient Japanese pit dwelling with a thatched roof in a small clearing, a faint warm glow resting on the roof as if a spirit lives there, thin mist, no people, no torii gate. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
+  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, flat simplified background, few large shapes, no fine detail, ample negative space, soft diffused daylight, no text. Scene: the mouth of a river meeting the open sea on the left, one great old tree bending in a strong wind on the right with leaves streaming through the air, a faint pale blue glow inside a wave and a faint green glow inside the trunk as if spirits live there, thin mist, no people, no ships, no rope around the tree. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
  },
  {
   "種類": "場面",
   "番": "11-2",
   "名": "カット11",
-  "日": "神が宿る情景②　海と河口",
+  "日": "神が宿る情景②　山と野原、住まい",
   "型": "遠景",
   "比率": "5:4",
   "参照": [],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, flat simplified background, few large shapes, no fine detail, ample negative space, soft diffused daylight, no text. Scene: the mouth of a river meeting the open sea, a faint pale blue glow moving inside a wave as if a spirit lives there, thin mist, no people, no ships. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
- },
- {
-  "種類": "場面",
-  "番": "11-3",
-  "名": "カット11",
-  "日": "神が宿る情景③　風と木",
-  "型": "遠景",
-  "比率": "5:4",
-  "参照": [],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, flat simplified background, few large shapes, no fine detail, ample negative space, soft diffused daylight, no text. Scene: one great old tree bending in a strong wind, leaves streaming through the air, a faint green glow inside the trunk as if a spirit lives there, thin mist, no people, no rope around the tree. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
- },
- {
-  "種類": "場面",
-  "番": "11-4",
-  "名": "カット11",
-  "日": "神が宿る情景④　山と野原",
-  "型": "遠景",
-  "比率": "5:4",
-  "参照": [],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, flat simplified background, few large shapes, no fine detail, ample negative space, soft diffused daylight, no text. Scene: a wide grass field in front of a large quiet mountain, a faint golden glow along the ridge as if a spirit lives there, thin mist, no people, no buildings, not Mount Fuji. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
+  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, flat simplified background, few large shapes, no fine detail, ample negative space, soft diffused daylight, no text. Scene: a wide grass field in front of a large quiet mountain, one ancient Japanese pit dwelling with a thatched roof in the field, a faint golden glow along the ridge and a faint warm glow on the roof as if spirits live there, thin mist, no people, no torii gate, not Mount Fuji. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
  },
  {
   "種類": "場面",
