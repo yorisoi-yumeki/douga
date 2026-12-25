@@ -46,7 +46,10 @@
     "イザナミ"
    ],
    "日": "天の浮橋から天沼矛を下ろし、海をかき混ぜる二柱（俯瞰）",
-   "句": "high angle view, the man and the woman seen large in the upper half, on a floating bridge of clouds, together holding one long ancient spear decorated with jade beads, its tip lowered into the sea below, a large slow whirlpool turning around the tip"
+   "句": "high angle view, the man and the woman seen large in the upper half, on a floating bridge of clouds, together holding one long ancient spear decorated with jade beads, its tip lowered into the sea below, a large slow whirlpool turning around the tip",
+   "大きさ": [
+    "2K"
+   ]
   },
   {
    "番": "04",
@@ -68,7 +71,11 @@
     "イザナミ"
    ],
    "日": "柱を逆方向から回り、出会う二柱（カット8でも使うので、どちらが話しているかは決めない）",
-   "句": "a huge plain wooden pillar in the center, the woman stepping out from behind it on one side and the man from the other side, the two meeting face to face, both with a gentle smile and closed mouths, fully clothed, soft warm light"
+   "句": "a huge plain wooden pillar in the center, the woman stepping out from behind it on one side and the man from the other side, the two meeting face to face, both with a gentle smile and closed mouths, fully clothed, soft warm light",
+   "大きさ": [
+    "1K",
+    "2K"
+   ]
   },
   {
    "番": "06",
@@ -100,7 +107,10 @@
    "型": "遠景",
    "人": [],
    "日": "神が宿る情景①　海と河口、風に揺れる木",
-   "句": "the mouth of a river meeting the open sea on the left, one great old tree bending in a strong wind on the right with leaves streaming through the air, a faint pale blue glow inside a wave and a faint green glow inside the trunk as if spirits live there, thin mist, no people, no ships, no rope around the tree"
+   "句": "the mouth of a river meeting the open sea on the left, one great old tree bending in a strong wind on the right with leaves streaming through the air, a faint pale blue glow inside a wave and a faint green glow inside the trunk as if spirits live there, thin mist, no people, no ships, no rope around the tree",
+   "大きさ": [
+    "2K"
+   ]
   },
   {
    "番": "11-2",
@@ -108,7 +118,10 @@
    "型": "遠景",
    "人": [],
    "日": "神が宿る情景②　山と野原、住まい",
-   "句": "a wide grass field in front of a large quiet mountain, one ancient Japanese pit dwelling with a thatched roof in the field, a faint golden glow along the ridge and a faint warm glow on the roof as if spirits live there, thin mist, no people, no torii gate, not Mount Fuji"
+   "句": "a wide grass field in front of a large quiet mountain, one ancient Japanese pit dwelling with a thatched roof in the field, a faint golden glow along the ridge and a faint warm glow on the roof as if spirits live there, thin mist, no people, no torii gate, not Mount Fuji",
+   "大きさ": [
+    "2K"
+   ]
   },
   {
    "番": "12",
@@ -138,7 +151,10 @@
     "イザナギ"
    ],
    "日": "枕元に這いつくばって泣くイザナギ",
-   "句": "the man on his hands and knees on a wooden floor beside the edge of a straw mat, head bowed low, weeping, one large tear falling and shining softly, muted desaturated colors, only the edge of a plain hemp cloth visible beside him, no body visible"
+   "句": "the man on his hands and knees on a wooden floor beside the edge of a straw mat, head bowed low, weeping, one large tear falling and shining softly, muted desaturated colors, only the edge of a plain hemp cloth visible beside him, no body visible",
+   "大きさ": [
+    "2K"
+   ]
   },
   {
    "番": "15",
@@ -158,7 +174,11 @@
     "イザナギ"
    ],
    "日": "十拳剣を振り下ろすイザナギの影と、散る炎。斬られる子と血は描かない",
-   "句": "the man seen as a dark powerful silhouette swinging a long straight ancient sword downward, a great flame bursting apart into scattering sparks in front of him, black and gold ink splatter, nobody else in the image, no child, no body"
+   "句": "the man seen as a dark powerful silhouette swinging a long straight ancient sword downward, a great flame bursting apart into scattering sparks in front of him, black and gold ink splatter, nobody else in the image, no child, no body",
+   "大きさ": [
+    "1K",
+    "2K"
+   ]
   },
   {
    "番": "21",
@@ -258,5 +278,6 @@
    "場面": "4つの情景（住まい・海・木・山）",
    "作り方": "2枚にまとめ、寄る場所を変えて見せる"
   }
- ]
+ ],
+ "_大きさ": "書かなければ1K。大きく寄って使う絵だけ2K。[1K, 2K] は、完成サイズ（1920×1080）の画面で見くらべるために両方作る"
 }
