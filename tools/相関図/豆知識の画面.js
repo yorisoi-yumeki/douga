@@ -190,7 +190,7 @@ function 下ごしらえ(設定) {
     const 元 = 場.絵札.map((e) => { const k = 枠々.find((v) => v.神 === e.神); return k; });
     const 画面枠 = 枠々.map((k) => ({ ...k, l: k.l + X0, r: k.r + X0 }));
     let 良 = null;
-    順列(場.絵札.map((_, i) => i).filter((i) => 親番[i] < 0 || 後親[i])).forEach((順) => {
+    順列(場.絵札.map((_, i) => i).filter((i) => !場.絵札[i].神なし && (親番[i] < 0 || 後親[i]))).forEach((順) => {
       const 出 = [], 既 = []; let 計 = 0;
       順.forEach((i) => { const q = 道を探す(画面枠[枠々.indexOf(元[i])], 絵札[i].段.t + 高 / 2, 画面枠, 既); 既.push(q); 出[i] = q; 計 += q.費 ** 2; });
       if (!良 || 計 < 良.計) 良 = { 計, 出 };
@@ -234,7 +234,7 @@ function 下ごしらえ(設定) {
       const 出た = 使う.map((k) => k.神).filter((s) => 呼び名(s).some((n) => u.文.includes(n)) && (!後 || 元の神.includes(s)));
       if (出た.length) 光.push({ t: u.始, 神: 出た });
     });
-    場.絵札.forEach((e) => 光.push({ t: e.出 - 0.05, 神: [e.神] }));
+    場.絵札.forEach((e) => e.神なし || 光.push({ t: e.出 - 0.05, 神: [e.神] }));
     場.絵札.forEach((e) => e.ほかの神 && 光.push({ t: e.ほかの神.出 - 0.05, 神: [e.神, e.ほかの神.神] }));
     光.sort((a, b) => a.t - b.t);
     return { 場, 図, 面, 題, 札, 絵札, 矢, つなぎ, 親番, 後親, 使う, 穴, 枠, 金線, 出, 収, 寄, 光, 幕: 図.querySelector('.暗幕'), n };
@@ -302,7 +302,7 @@ function 下ごしらえ(設定) {
         [線[0], 線[1]].forEach((p) => p.setAttribute('stroke-dasharray', `${伸} 2`));
         s.矢[k].style.display = 伸 > 0 ? '' : 'none';
         線[2].style.opacity = 伸 > 0.97 ? 1 : 0;
-        if (s.後親[k]) s.矢[k].style.opacity = 1 - 間(t, s.出[s.親番[k]] - 0.05, s.出[s.親番[k]] + 0.25);   // 元の絵が出たら、神からの矢印は元の絵へゆずる
+        if (s.後親[k] && !s.場.絵札[s.親番[k]].神なし) s.矢[k].style.opacity = 1 - 間(t, s.出[s.親番[k]] - 0.05, s.出[s.親番[k]] + 0.25);   // 元の絵が出たら、神からの矢印は元の絵へゆずる
         }
         if (c.e.ほかの神) {
           const x = 滑(間(t, c.e.ほかの神.出, c.e.ほかの神.出 + 0.45)), g = s.矢[s.n + k], 二 = g.querySelectorAll('path');
