@@ -14,6 +14,8 @@
     ❸ 鍵括弧「」と強調記号 ** は記号だけ取る（中身は読む）
     ❹ 読み表（docs/漢字と読み一覧.md）に載っていて、ルビが付いていない
        名前は、表の読みに置き換える
+    ❺ かなだけの語で声が読み違えるもの（うちはイタチ → ウチハイタチ）は、
+       読みの範囲.json の「発音」の表で置き換える
 
   ★出力を手で直さないこと（決定#86）。直すなら台本か docs を直して動かす。
 """
@@ -58,6 +60,12 @@ def またぐ表():
     """
     道 = os.path.join(ここ, '読みの範囲.json')
     return json.load(open(道, encoding='utf-8'))['またぐ']
+
+
+def 発音表():
+    """「うちはイタチ」の「は」のように、かなだけでも声が読み違える語の置き換え表。"""
+    表 = json.load(open(os.path.join(ここ, '読みの範囲.json'), encoding='utf-8'))['発音']
+    return {k: v for k, v in 表.items() if not k.startswith('_')}
 
 
 漢字送り = set(json.load(open(os.path.join(ここ, '漢字で送る語.json'), encoding='utf-8'))['語'])
@@ -152,6 +160,10 @@ def 変換(本文, 表, またぐ, 記録):
         if 名 in t:
             記録['表で置換'].append((名, 表[名], t.count(名)))
             t = t.replace(名, 表[名])
+
+    # ❺ かなだけの語の読み違いを防ぐ
+    for 語, 音 in 発音表().items():
+        t = t.replace(語, 音)
     t = re.sub(r'⟦(\d+)⟧', lambda m: f'⟦{話し手[int(m.group(1))]}⟧', t)
     return t
 
