@@ -195,8 +195,14 @@ function 下ごしらえ(設定) {
       順.forEach((i) => { const q = 道を探す(画面枠[枠々.indexOf(元[i])], 絵札[i].段.t + 高 / 2, 画面枠, 既); 既.push(q); 出[i] = q; 計 += q.費 ** 2; });
       if (!良 || 計 < 良.計) 良 = { 計, 出 };
     });
+    // 1枚の絵に、二柱の神からつなぐとき（ニニギとウガヤフキアエズの同じ名前 など）の2本目
+    const 二本目 = 場.絵札.map((e, i) => {
+      if (!e.ほかの神) return null;
+      const k = 画面枠.find((v) => v.神 === e.ほかの神.神); if (!k) throw new Error('図にいない神：' + e.ほかの神.神);
+      return 道を探す(k, 絵札[i].段.t + 高 * (k.t > 画面枠.find((v) => v.神 === e.神).t ? 0.72 : 0.28), 画面枠, 良.出.filter(Boolean));
+    });
     面.insertAdjacentHTML('beforeend', `<svg width="1920" height="1080" style="position:absolute;left:0;top:0;z-index:30">
-      ${場.絵札.map((_, i) => { if (!良.出[i]) return '<g class="矢"></g>'; const { 点 } = 良.出[i]; const y = 点[点.length - 1][1], d = 丸角(点, 16); return `<g class="矢">
+      ${[...場.絵札.map((_, i) => 良.出[i]), ...二本目].map((道) => { if (!道) return '<g class="矢"></g>'; const { 点 } = 道; const y = 点[点.length - 1][1], d = 丸角(点, 16); return `<g class="矢">
         <path d="${d}" fill="none" stroke="#231815" stroke-width="16" pathLength="1"/><path d="${d}" fill="none" stroke="${金}" stroke-width="9" pathLength="1"/>
         <path class="先" d="M1178,${y}l30,-20v40z" fill="${金}" stroke="#231815" stroke-width="4" stroke-linejoin="round"/></g>`; }).join('')}</svg>`);
     const 矢 = [...面.querySelectorAll('.矢')];
@@ -220,14 +226,16 @@ function 下ごしらえ(設定) {
     const 光 = [{ t: 場.始 - 0.1, 神: 場.神 }];
     // 絵が出たあとは、矢印の出どころの神だけを光らせる（語りに出ただけの神が光ると、絵とのつながりを誤解させる）。
     // 親子の線で種明かしをする場面（光る線）だけは、語りに出た神も光らせる
-    const 元の神 = 場.絵札.map((e) => e.神), 呼び名 = (名) => [名, 名.replace(/^アメノ/, '')];
+    const 元の神 = 場.絵札.flatMap((e) => [e.神, ...(e.ほかの神 ? [e.ほかの神.神] : [])]), 呼び名 = (名) => [名, 名.replace(/^アメノ/, '')];
     場.語り.forEach((u) => {
       if (場.絵札.some((e) => e.出 > u.始 - 0.05 && e.出 < u.終)) return;
+      if (n === 1 && 場.絵札[0].ほかの神 && u.終 > 場.絵札[0].ほかの神.出) return;   // 二柱からつないだ絵は、最後まで二柱とも光らせる
       const 後 = u.始 >= 出[0] && !場.光る線;
       const 出た = 使う.map((k) => k.神).filter((s) => 呼び名(s).some((n) => u.文.includes(n)) && (!後 || 元の神.includes(s)));
       if (出た.length) 光.push({ t: u.始, 神: 出た });
     });
     場.絵札.forEach((e) => 光.push({ t: e.出 - 0.05, 神: [e.神] }));
+    場.絵札.forEach((e) => e.ほかの神 && 光.push({ t: e.ほかの神.出 - 0.05, 神: [e.神, e.ほかの神.神] }));
     光.sort((a, b) => a.t - b.t);
     return { 場, 図, 面, 題, 札, 絵札, 矢, つなぎ, 親番, 後親, 使う, 穴, 枠, 金線, 出, 収, 寄, 光, 幕: 図.querySelector('.暗幕'), n };
   };
@@ -295,6 +303,10 @@ function 下ごしらえ(設定) {
         s.矢[k].style.display = 伸 > 0 ? '' : 'none';
         線[2].style.opacity = 伸 > 0.97 ? 1 : 0;
         if (s.後親[k]) s.矢[k].style.opacity = 1 - 間(t, s.出[s.親番[k]] - 0.05, s.出[s.親番[k]] + 0.25);   // 元の絵が出たら、神からの矢印は元の絵へゆずる
+        }
+        if (c.e.ほかの神) {
+          const x = 滑(間(t, c.e.ほかの神.出, c.e.ほかの神.出 + 0.45)), g = s.矢[s.n + k], 二 = g.querySelectorAll('path');
+          [二[0], 二[1]].forEach((p) => p.setAttribute('stroke-dasharray', `${x} 2`)); 二[2].style.opacity = x > 0.97 ? 1 : 0; g.style.display = x > 0 ? '' : 'none';
         }
         c.d.style.display = 現 > 0 ? '' : 'none';
         if (現 <= 0) return;
