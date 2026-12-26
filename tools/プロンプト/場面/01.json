@@ -1,7 +1,7 @@
 {
  "話": 1,
  "題": "国産み・神生み",
- "_説明": "第1話の絵の場面句。画風句と固定句は docs から取るので、ここには書かない。人＝キャラ設定表の名前。型＝通常／感情／遠景／暗い／戦闘（docs/絵柄仕様.md 1節・1b節）",
+ "_説明": "第1話の絵の場面句。画風句と固定句は docs から取るので、ここには書かない。人＝キャラ設定表の名前。型＝通常／感情／遠景／暗い／戦闘（docs/絵柄仕様.md 1節・1b節）。人のいない場面は「人」を空にする（アワシマの絵を画風だけの見本に渡す）",
  "場面": [
   {
    "番": "01",
@@ -11,7 +11,7 @@
     "イザナミ"
    ],
    "日": "炎の明かりに浮かぶイザナミの横顔。やけどは描かない",
-   "句": "side profile close-up of the woman, eyes gently closed, face softly lit by warm orange firelight from one side, deep shadow behind her, no burns, no wounds"
+   "句": "side profile close-up of the woman, eyes gently closed, face lit by warm orange firelight from one side as one flat shape of color, deep indigo darkness behind her, no burns, no wounds"
   },
   {
    "番": "02-1",
@@ -35,7 +35,7 @@
    "型": "遠景",
    "人": [],
    "日": "水に浮いた脂のように漂う大地",
-   "句": "a formless young earth, soft pale patches drifting on a calm grey-green sea like oil floating on water, no solid land, no people, no plants, low mist"
+   "句": "a formless young earth, pale patches drifting on a calm grey-green sea like oil floating on water, no solid land, no people, no plants, low mist"
   },
   {
    "番": "03",
@@ -60,7 +60,7 @@
     "イザナミ"
    ],
    "日": "オノゴロ島に立つ天の御柱と八尋殿（見上げる）",
-   "句": "low angle shot, volumetric light from above, one enormous plain round wooden pillar rising into the clouds on a small rocky island, a wide ancient Japanese raised-floor wooden hall with a thatched roof beside it, the man and the woman tiny at the foot of the pillar looking up, no torii gate, no modern shrine, no decoration on the pillar"
+   "句": "low angle shot, one enormous plain round wooden pillar rising into the clouds on a small rocky island, a wide ancient Japanese raised-floor wooden hall with a thatched roof beside it, the man and the woman tiny at the foot of the pillar looking up, no torii gate, no modern shrine, no decoration on the pillar"
   },
   {
    "番": "05",
@@ -71,7 +71,7 @@
     "イザナミ"
    ],
    "日": "柱を逆方向から回り、出会う二柱（カット8でも使うので、どちらが話しているかは決めない）",
-   "句": "a huge plain wooden pillar in the center, the woman stepping out from behind it on one side and the man from the other side, the two meeting face to face, both with a gentle smile and closed mouths, fully clothed, soft warm light",
+   "句": "a huge plain wooden pillar in the center, the woman stepping out from behind it on one side and the man from the other side, the two meeting face to face, both with a gentle smile and closed mouths, fully clothed, warm golden sky",
    "大きさ": [
     "1K",
     "2K"
@@ -81,9 +81,11 @@
    "番": "06",
    "カット": 6,
    "型": "遠景",
-   "人": [],
-   "日": "葦の船が波間に遠ざかる。子の姿は見せない",
-   "句": "a small empty-looking boat woven from reeds drifting away on a wide calm sea, seen from the shore behind, very small in the distance, desaturated colors, thin mist, no people, no child visible"
+   "人": [
+    "ヒルコ"
+   ],
+   "日": "葦の船が波間に遠ざかる。黄色いおくるみだけ見え、顔は見せない",
+   "句": "the small reed boat drifting away on a wide calm sea, seen from the shore behind, small in the distance, the pale yellow bundle just visible inside, quiet muted colors, thin mist, no people, no face"
   },
   {
    "番": "07",
@@ -91,7 +93,7 @@
    "型": "通常",
    "人": [],
    "日": "天上から見下ろす神々（顔は描かず、光の中の影で示す）",
-   "句": "low angle shot, volumetric light from above, five tall dignified figures in ancient white hemp robes standing in a row on clouds, seen only as soft silhouettes against bright light, faces not visible, no halos, no wings"
+   "句": "low angle shot, a pale golden sky behind them, five tall dignified figures in ancient robes standing in a row on clouds, seen only as flat dark silhouettes against the bright sky, faces not visible, no halos, no wings"
   },
   {
    "番": "09",
@@ -99,7 +101,7 @@
    "型": "遠景",
    "人": [],
    "日": "島が浮かぶ前の海と霧（島の形はプログラムで正確に重ねる）",
-   "句": "bird's-eye view, a wide calm blue-green sea seen from very high above, soft drifting mist, gentle light glowing from under the water in the center, no islands, no land, no map, no people"
+   "句": "bird's-eye view, a wide calm blue-green sea seen from very high above, drifting mist, gentle light glowing from under the water in the center, no islands, no land, no map, no people"
   },
   {
    "番": "11-1",
@@ -130,8 +132,8 @@
    "人": [
     "カグツチ"
    ],
-   "日": "炎をまとって生まれるカグツチ（輪郭だけ・顔なし）",
-   "句": "a newborn fire god appearing in the center of a towering spiral of flame, seen only as a faint small outline inside the fire, sparks flying upward, no other people, no injured person"
+   "日": "炎をまとって生まれるカグツチ（丸まって眠る淡い輪郭だけ・顔なし）",
+   "句": "the newborn fire god appearing in the center of a towering spiral of flame, curled up asleep as in the reference image, faint and small, sparks flying upward, no other people, no injured person"
   },
   {
    "番": "13",
@@ -141,7 +143,7 @@
     "イザナミ"
    ],
    "日": "床に伏すイザナミの後ろ姿と、揺れる炎の明かり",
-   "句": "the woman lying on her side on a simple straw mat, seen from behind, her face not visible, covered by a plain hemp cloth, warm flickering firelight on the wall, muted desaturated colors, quiet and still, no burns, no wounds"
+   "句": "the woman lying on her side on a simple straw mat, seen from behind, her face not visible, covered by a plain hemp cloth, warm flickering firelight on the wall, quiet muted colors, quiet and still, no burns, no wounds"
   },
   {
    "番": "14",
@@ -151,7 +153,7 @@
     "イザナギ"
    ],
    "日": "枕元に這いつくばって泣くイザナギ",
-   "句": "the man on his hands and knees on a wooden floor beside the edge of a straw mat, head bowed low, weeping, one large tear falling and shining softly, muted desaturated colors, only the edge of a plain hemp cloth visible beside him, no body visible",
+   "句": "the man on his hands and knees on a wooden floor beside the edge of a straw mat, head bowed low, weeping, one large tear falling and shining, quiet muted colors, only the edge of a plain hemp cloth visible beside him, no body visible",
    "大きさ": [
     "2K"
    ]
@@ -164,7 +166,7 @@
     "イザナギ"
    ],
    "日": "山に葬る。霧の山で、塚の前に立つイザナギ（俯瞰）",
-   "句": "bird's-eye view, a quiet misty mountain covered with forest, a simple low earthen mound in a small clearing, the man standing alone before it, tiny, seen from behind, muted desaturated colors, no gravestone, no torii gate"
+   "句": "bird's-eye view, a quiet misty mountain covered with forest, a simple low earthen mound in a small clearing, the man standing alone before it, tiny, seen from behind, quiet muted colors, no gravestone, no torii gate"
   },
   {
    "番": "16",
@@ -174,7 +176,7 @@
     "イザナギ"
    ],
    "日": "十拳剣を振り下ろすイザナギの影と、散る炎。斬られる子と血は描かない",
-   "句": "the man seen as a dark powerful silhouette swinging a long straight ancient sword downward, a great flame bursting apart into scattering sparks in front of him, black and gold ink splatter, nobody else in the image, no child, no body"
+   "句": "the man seen as a dark powerful silhouette with no facial details swinging a long straight ancient sword downward, a great flame bursting apart into scattering sparks in front of him, black and gold ink splatter, nobody else in the image, no child, no body"
   },
   {
    "番": "21",
@@ -184,42 +186,10 @@
     "イザナギ"
    ],
    "日": "次回予告。黄泉比良坂へ向かうイザナギの後ろ姿",
-   "句": "the man walking away alone, seen from behind, down a stony slope toward the dark opening of a cave between large rocks, cold blue mist flowing out, muted desaturated colors, no torii gate"
+   "句": "the man walking away alone, seen from behind, down a stony slope toward the dark opening of a cave between large rocks, cold blue mist flowing out, quiet muted colors, no torii gate"
   }
  ],
- "顔": [
-  {
-   "番": "F1",
-   "人": "イザナギ",
-   "日": "第1話の相関図で使う"
-  },
-  {
-   "番": "F2",
-   "人": "イザナミ",
-   "日": "第1話の相関図で使う"
-  },
-  {
-   "番": "F3",
-   "人": "カグツチ",
-   "日": "炎の姿。カット12の見本に使う（相関図には顔を置かない決まり・決定#80）"
-  },
-  {
-   "番": "F4",
-   "人": "アマテラス",
-   "日": "絵柄と年齢の見くらべ用（第3話から登場）"
-  },
-  {
-   "番": "F5",
-   "人": "スサノオ",
-   "日": "絵柄と年齢の見くらべ用。髭の長い、第4話以降の姿"
-  },
-  {
-   "番": "F6",
-   "人": "オオクニヌシ",
-   "日": "絵柄と年齢の見くらべ用。第10話の30代の姿",
-   "足す": "in his thirties"
-  }
- ],
+ "顔": [],
  "豆知識": [
   {
    "番": "M1",
@@ -275,5 +245,6 @@
    "作り方": "2枚にまとめ、寄る場所を変えて見せる"
   }
  ],
- "_大きさ": "書かなければ1K。大きく寄って使う絵だけ2K。[1K, 2K] は、完成サイズ（1920×1080）の画面で見くらべるために両方作る"
+ "_大きさ": "書かなければ1K。大きく寄って使う絵だけ2K。[1K, 2K] は、完成サイズ（1920×1080）の画面で見くらべるために両方作る",
+ "_顔": "イザナギ・イザナミ・カグツチ・ヒルコ・アワシマは決定済み（episodes/_anchors/決定/）。新しく作る顔はない"
 }

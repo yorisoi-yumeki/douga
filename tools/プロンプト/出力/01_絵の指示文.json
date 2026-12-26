@@ -1,83 +1,5 @@
 [
  {
-  "種類": "神の顔",
-  "番": "F1",
-  "名": "イザナギ",
-  "日": "第1話の相関図で使う",
-  "型": "通常",
-  "比率": "1:1",
-  "大きさ": [
-   "1K"
-  ],
-  "参照": [],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, simple pale background, ample negative space, soft diffused daylight, no text, man in his late thirties, black hair tied in two large loops at the sides of the head, short chin beard, undyed hemp tunic with tube sleeves, indigo trousers, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end), front view, bust-up portrait, facing the viewer, centered composition"
- },
- {
-  "種類": "神の顔",
-  "番": "F2",
-  "名": "イザナミ",
-  "日": "第1話の相関図で使う",
-  "型": "通常",
-  "比率": "1:1",
-  "大きさ": [
-   "1K"
-  ],
-  "参照": [],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, simple pale background, ample negative space, soft diffused daylight, no text, woman in her early thirties, black hair gathered up with a single gold comb, undyed hemp poncho-style robe with a hole for the head, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end), front view, bust-up portrait, facing the viewer, centered composition"
- },
- {
-  "種類": "神の顔",
-  "番": "F3",
-  "名": "カグツチ",
-  "日": "炎の姿。カット12の見本に使う（相関図には顔を置かない決まり・決定#80）",
-  "型": "通常",
-  "比率": "1:1",
-  "大きさ": [
-   "1K"
-  ],
-  "参照": [],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, simple pale background, ample negative space, soft diffused daylight, no text, small infant-shaped figure made of flame, outline barely visible within fire, no facial features, muted orange and amber, front view, full body, facing the viewer, centered composition"
- },
- {
-  "種類": "神の顔",
-  "番": "F4",
-  "名": "アマテラス",
-  "日": "絵柄と年齢の見くらべ用（第3話から登場）",
-  "型": "通常",
-  "比率": "1:1",
-  "大きさ": [
-   "1K"
-  ],
-  "参照": [],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, simple pale background, ample negative space, soft diffused daylight, no text, woman in her late twenties, black hair tied in two large loops at the sides of the head, bleached white hemp robe and skirt, deep azure blue sash, many strands of comma-shaped jade magatama beads (curved, pierced at the thick end) around both hair loops and both wrists, front view, bust-up portrait, facing the viewer, centered composition"
- },
- {
-  "種類": "神の顔",
-  "番": "F5",
-  "名": "スサノオ",
-  "日": "絵柄と年齢の見くらべ用。髭の長い、第4話以降の姿",
-  "型": "通常",
-  "比率": "1:1",
-  "大きさ": [
-   "1K"
-  ],
-  "参照": [],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, simple pale background, ample negative space, soft diffused daylight, no text, man in his late twenties, black hair in two side loops with ends flicking outward, long beard reaching the chest, thick eyebrows, undyed hemp tunic with tube sleeves, indigo trousers, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end), front view, bust-up portrait, facing the viewer, centered composition"
- },
- {
-  "種類": "神の顔",
-  "番": "F6",
-  "名": "オオクニヌシ",
-  "日": "絵柄と年齢の見くらべ用。第10話の30代の姿",
-  "型": "通常",
-  "比率": "1:1",
-  "大きさ": [
-   "1K"
-  ],
-  "参照": [],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, simple pale background, ample negative space, soft diffused daylight, no text, man with black hair in two medium side loops, undyed hemp tunic, earth-brown trousers and dark russet-brown sash, gentle eyes, in his thirties, front view, bust-up portrait, facing the viewer, centered composition"
- },
- {
   "種類": "場面",
   "番": "01",
   "名": "カット1",
@@ -90,7 +12,7 @@
   "参照": [
    "イザナミ"
   ],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, simple dark background, ample negative space, dim soft light, no text. Character (same face, hair and clothes as reference image 1): woman in her early thirties, black hair gathered up with a single gold comb, undyed hemp poncho-style robe with a hole for the head, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Scene: side profile close-up of the woman, eyes gently closed, face softly lit by warm orange firelight from one side, deep shadow behind her, no burns, no wounds. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
+  "指示文": "traditional Japanese ukiyo-e woodblock print illustration, flat areas of solid color, bold black sumi ink outlines that swell and taper, fine carved hair strands, matte finish without gloss, rich indigo, vermilion, ochre, pine green and cream, natural dignified expression, flat dark indigo and black background, light shown as flat shapes of color, clean washi paper texture, no sunburst rays, no signature, no seal, no text. Subject (same face, hair and clothes as reference image 1): woman in her early thirties, long black hair flowing over the front of the shoulders with a golden comb, small red accents at the outer corners of the eyes, oval face, long narrow eyes, pale skin, slim sloping shoulders, vermilion robe with an interlocking-circle pattern, one single-strand necklace of comma-shaped green jade magatama beads. Use the reference images for the people only; do not copy the circular motif behind the head or the frontal portrait pose. Scene: side profile close-up of the woman, eyes gently closed, face lit by warm orange firelight from one side as one flat shape of color, deep indigo darkness behind her, no burns, no wounds. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
  },
  {
   "種類": "場面",
@@ -102,8 +24,10 @@
   "大きさ": [
    "1K"
   ],
-  "参照": [],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, flat simplified background, few large shapes, no fine detail, ample negative space, soft diffused daylight, no text. Scene: the beginning of the world, bright clear mist rising upward and dark heavy mist sinking downward, a single glowing horizon line opening between them, no people, no land, no sun. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
+  "参照": [
+   "アワシマ"
+  ],
+  "指示文": "traditional Japanese ukiyo-e woodblock print illustration, flat areas of solid color, bold black sumi ink outlines that swell and taper, fine carved hair strands, matte finish without gloss, rich indigo, vermilion, ochre, pine green and cream, natural dignified expression, flat simplified ukiyo-e landscape, few large shapes, clean washi paper texture, no sunburst rays, no signature, no seal, no text. Reference image 1 is for art style only (line, color, paper texture). Do not copy its island or sea. Scene: the beginning of the world, bright clear mist rising upward and dark heavy mist sinking downward, a single glowing horizon line opening between them, no people, no land, no sun. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
  },
  {
   "種類": "場面",
@@ -115,8 +39,10 @@
   "大きさ": [
    "1K"
   ],
-  "参照": [],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, simple dark background, ample negative space, dim soft light, no text. Scene: two flowing ribbons of light, one pale gold and one pale blue, tying together into a loose knot in the center, a new small bright light being born from the knot, dark blue emptiness behind, no people, no planets, no galaxy. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
+  "参照": [
+   "アワシマ"
+  ],
+  "指示文": "traditional Japanese ukiyo-e woodblock print illustration, flat areas of solid color, bold black sumi ink outlines that swell and taper, fine carved hair strands, matte finish without gloss, rich indigo, vermilion, ochre, pine green and cream, natural dignified expression, flat dark indigo and black background, light shown as flat shapes of color, clean washi paper texture, no sunburst rays, no signature, no seal, no text. Reference image 1 is for art style only (line, color, paper texture). Do not copy its island or sea. Scene: two flowing ribbons of light, one pale gold and one pale blue, tying together into a loose knot in the center, a new small bright light being born from the knot, dark blue emptiness behind, no people, no planets, no galaxy. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
  },
  {
   "種類": "場面",
@@ -128,8 +54,10 @@
   "大きさ": [
    "1K"
   ],
-  "参照": [],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, flat simplified background, few large shapes, no fine detail, ample negative space, soft diffused daylight, no text. Scene: a formless young earth, soft pale patches drifting on a calm grey-green sea like oil floating on water, no solid land, no people, no plants, low mist. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
+  "参照": [
+   "アワシマ"
+  ],
+  "指示文": "traditional Japanese ukiyo-e woodblock print illustration, flat areas of solid color, bold black sumi ink outlines that swell and taper, fine carved hair strands, matte finish without gloss, rich indigo, vermilion, ochre, pine green and cream, natural dignified expression, flat simplified ukiyo-e landscape, few large shapes, clean washi paper texture, no sunburst rays, no signature, no seal, no text. Reference image 1 is for art style only (line, color, paper texture). Do not copy its island or sea. Scene: a formless young earth, pale patches drifting on a calm grey-green sea like oil floating on water, no solid land, no people, no plants, low mist. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
  },
  {
   "種類": "場面",
@@ -145,7 +73,7 @@
    "イザナギ",
    "イザナミ"
   ],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, flat simplified background, few large shapes, no fine detail, ample negative space, soft diffused daylight, no text. Character 1 (same face, hair and clothes as reference image 1): man in his late thirties, black hair tied in two large loops at the sides of the head, short chin beard, undyed hemp tunic with tube sleeves, indigo trousers, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Character 2 (same face, hair and clothes as reference image 2): woman in her early thirties, black hair gathered up with a single gold comb, undyed hemp poncho-style robe with a hole for the head, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Scene: high angle view, the man and the woman seen large in the upper half, on a floating bridge of clouds, together holding one long ancient spear decorated with jade beads, its tip lowered into the sea below, a large slow whirlpool turning around the tip. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
+  "指示文": "traditional Japanese ukiyo-e woodblock print illustration, flat areas of solid color, bold black sumi ink outlines that swell and taper, fine carved hair strands, matte finish without gloss, rich indigo, vermilion, ochre, pine green and cream, natural dignified expression, flat simplified ukiyo-e landscape, few large shapes, clean washi paper texture, no sunburst rays, no signature, no seal, no text. Subject 1 (same face, hair and clothes as reference image 1): man in his late thirties, black hair in two large loops beside the ears with a wooden comb, moustache and short chin beard, long face, long narrow eyes, sun-tanned skin, indigo robe with a hexagon tortoiseshell pattern, one single-strand necklace of comma-shaped green jade magatama beads. Subject 2 (same face, hair and clothes as reference image 2): woman in her early thirties, long black hair flowing over the front of the shoulders with a golden comb, small red accents at the outer corners of the eyes, oval face, long narrow eyes, pale skin, slim sloping shoulders, vermilion robe with an interlocking-circle pattern, one single-strand necklace of comma-shaped green jade magatama beads. Use the reference images for the people only; do not copy the circular motif behind the head or the frontal portrait pose. Scene: high angle view, the man and the woman seen large in the upper half, on a floating bridge of clouds, together holding one long ancient spear decorated with jade beads, its tip lowered into the sea below, a large slow whirlpool turning around the tip. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
  },
  {
   "種類": "場面",
@@ -161,7 +89,7 @@
    "イザナギ",
    "イザナミ"
   ],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, flat simplified background, few large shapes, no fine detail, ample negative space, soft diffused daylight, no text. Character 1 (same face, hair and clothes as reference image 1): man in his late thirties, black hair tied in two large loops at the sides of the head, short chin beard, undyed hemp tunic with tube sleeves, indigo trousers, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Character 2 (same face, hair and clothes as reference image 2): woman in her early thirties, black hair gathered up with a single gold comb, undyed hemp poncho-style robe with a hole for the head, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Scene: low angle shot, volumetric light from above, one enormous plain round wooden pillar rising into the clouds on a small rocky island, a wide ancient Japanese raised-floor wooden hall with a thatched roof beside it, the man and the woman tiny at the foot of the pillar looking up, no torii gate, no modern shrine, no decoration on the pillar. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
+  "指示文": "traditional Japanese ukiyo-e woodblock print illustration, flat areas of solid color, bold black sumi ink outlines that swell and taper, fine carved hair strands, matte finish without gloss, rich indigo, vermilion, ochre, pine green and cream, natural dignified expression, flat simplified ukiyo-e landscape, few large shapes, clean washi paper texture, no sunburst rays, no signature, no seal, no text. Subject 1 (same face, hair and clothes as reference image 1): man in his late thirties, black hair in two large loops beside the ears with a wooden comb, moustache and short chin beard, long face, long narrow eyes, sun-tanned skin, indigo robe with a hexagon tortoiseshell pattern, one single-strand necklace of comma-shaped green jade magatama beads. Subject 2 (same face, hair and clothes as reference image 2): woman in her early thirties, long black hair flowing over the front of the shoulders with a golden comb, small red accents at the outer corners of the eyes, oval face, long narrow eyes, pale skin, slim sloping shoulders, vermilion robe with an interlocking-circle pattern, one single-strand necklace of comma-shaped green jade magatama beads. Use the reference images for the people only; do not copy the circular motif behind the head or the frontal portrait pose. Scene: low angle shot, one enormous plain round wooden pillar rising into the clouds on a small rocky island, a wide ancient Japanese raised-floor wooden hall with a thatched roof beside it, the man and the woman tiny at the foot of the pillar looking up, no torii gate, no modern shrine, no decoration on the pillar. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
  },
  {
   "種類": "場面",
@@ -178,20 +106,22 @@
    "イザナギ",
    "イザナミ"
   ],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, simple pale background, ample negative space, soft diffused daylight, no text. Character 1 (same face, hair and clothes as reference image 1): man in his late thirties, black hair tied in two large loops at the sides of the head, short chin beard, undyed hemp tunic with tube sleeves, indigo trousers, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Character 2 (same face, hair and clothes as reference image 2): woman in her early thirties, black hair gathered up with a single gold comb, undyed hemp poncho-style robe with a hole for the head, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Scene: a huge plain wooden pillar in the center, the woman stepping out from behind it on one side and the man from the other side, the two meeting face to face, both with a gentle smile and closed mouths, fully clothed, soft warm light. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
+  "指示文": "traditional Japanese ukiyo-e woodblock print illustration, flat areas of solid color, bold black sumi ink outlines that swell and taper, fine carved hair strands, matte finish without gloss, rich indigo, vermilion, ochre, pine green and cream, natural dignified expression, indigo to golden-ochre sky with flat stylized clouds, clean washi paper texture, no sunburst rays, no signature, no seal, no text. Subject 1 (same face, hair and clothes as reference image 1): man in his late thirties, black hair in two large loops beside the ears with a wooden comb, moustache and short chin beard, long face, long narrow eyes, sun-tanned skin, indigo robe with a hexagon tortoiseshell pattern, one single-strand necklace of comma-shaped green jade magatama beads. Subject 2 (same face, hair and clothes as reference image 2): woman in her early thirties, long black hair flowing over the front of the shoulders with a golden comb, small red accents at the outer corners of the eyes, oval face, long narrow eyes, pale skin, slim sloping shoulders, vermilion robe with an interlocking-circle pattern, one single-strand necklace of comma-shaped green jade magatama beads. Use the reference images for the people only; do not copy the circular motif behind the head or the frontal portrait pose. Scene: a huge plain wooden pillar in the center, the woman stepping out from behind it on one side and the man from the other side, the two meeting face to face, both with a gentle smile and closed mouths, fully clothed, warm golden sky. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
  },
  {
   "種類": "場面",
   "番": "06",
   "名": "カット6",
-  "日": "葦の船が波間に遠ざかる。子の姿は見せない",
+  "日": "葦の船が波間に遠ざかる。黄色いおくるみだけ見え、顔は見せない",
   "型": "遠景",
   "比率": "5:4",
   "大きさ": [
    "1K"
   ],
-  "参照": [],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, flat simplified background, few large shapes, no fine detail, ample negative space, soft diffused daylight, no text. Scene: a small empty-looking boat woven from reeds drifting away on a wide calm sea, seen from the shore behind, very small in the distance, desaturated colors, thin mist, no people, no child visible. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
+  "参照": [
+   "ヒルコ"
+  ],
+  "指示文": "traditional Japanese ukiyo-e woodblock print illustration, flat areas of solid color, bold black sumi ink outlines that swell and taper, fine carved hair strands, matte finish without gloss, rich indigo, vermilion, ochre, pine green and cream, natural dignified expression, flat simplified ukiyo-e landscape, few large shapes, clean washi paper texture, no sunburst rays, no signature, no seal, no text. Subject (same appearance as reference image 1): small boat woven from reeds with one small bundle of pale yellow cloth tied with a thin red cord inside, no person visible, no face, no hands. Scene: the small reed boat drifting away on a wide calm sea, seen from the shore behind, small in the distance, the pale yellow bundle just visible inside, quiet muted colors, thin mist, no people, no face. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
  },
  {
   "種類": "場面",
@@ -203,8 +133,10 @@
   "大きさ": [
    "1K"
   ],
-  "参照": [],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, simple pale background, ample negative space, soft diffused daylight, no text. Scene: low angle shot, volumetric light from above, five tall dignified figures in ancient white hemp robes standing in a row on clouds, seen only as soft silhouettes against bright light, faces not visible, no halos, no wings. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
+  "参照": [
+   "アワシマ"
+  ],
+  "指示文": "traditional Japanese ukiyo-e woodblock print illustration, flat areas of solid color, bold black sumi ink outlines that swell and taper, fine carved hair strands, matte finish without gloss, rich indigo, vermilion, ochre, pine green and cream, natural dignified expression, indigo to golden-ochre sky with flat stylized clouds, clean washi paper texture, no sunburst rays, no signature, no seal, no text. Reference image 1 is for art style only (line, color, paper texture). Do not copy its island or sea. Scene: low angle shot, a pale golden sky behind them, five tall dignified figures in ancient robes standing in a row on clouds, seen only as flat dark silhouettes against the bright sky, faces not visible, no halos, no wings. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
  },
  {
   "種類": "場面",
@@ -216,8 +148,10 @@
   "大きさ": [
    "1K"
   ],
-  "参照": [],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, flat simplified background, few large shapes, no fine detail, ample negative space, soft diffused daylight, no text. Scene: bird's-eye view, a wide calm blue-green sea seen from very high above, soft drifting mist, gentle light glowing from under the water in the center, no islands, no land, no map, no people. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
+  "参照": [
+   "アワシマ"
+  ],
+  "指示文": "traditional Japanese ukiyo-e woodblock print illustration, flat areas of solid color, bold black sumi ink outlines that swell and taper, fine carved hair strands, matte finish without gloss, rich indigo, vermilion, ochre, pine green and cream, natural dignified expression, flat simplified ukiyo-e landscape, few large shapes, clean washi paper texture, no sunburst rays, no signature, no seal, no text. Reference image 1 is for art style only (line, color, paper texture). Do not copy its island or sea. Scene: bird's-eye view, a wide calm blue-green sea seen from very high above, drifting mist, gentle light glowing from under the water in the center, no islands, no land, no map, no people. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
  },
  {
   "種類": "場面",
@@ -229,8 +163,10 @@
   "大きさ": [
    "2K"
   ],
-  "参照": [],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, flat simplified background, few large shapes, no fine detail, ample negative space, soft diffused daylight, no text. Scene: the mouth of a river meeting the open sea on the left, one great old tree bending in a strong wind on the right with leaves streaming through the air, a faint pale blue glow inside a wave and a faint green glow inside the trunk as if spirits live there, thin mist, no people, no ships, no rope around the tree. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
+  "参照": [
+   "アワシマ"
+  ],
+  "指示文": "traditional Japanese ukiyo-e woodblock print illustration, flat areas of solid color, bold black sumi ink outlines that swell and taper, fine carved hair strands, matte finish without gloss, rich indigo, vermilion, ochre, pine green and cream, natural dignified expression, flat simplified ukiyo-e landscape, few large shapes, clean washi paper texture, no sunburst rays, no signature, no seal, no text. Reference image 1 is for art style only (line, color, paper texture). Do not copy its island or sea. Scene: the mouth of a river meeting the open sea on the left, one great old tree bending in a strong wind on the right with leaves streaming through the air, a faint pale blue glow inside a wave and a faint green glow inside the trunk as if spirits live there, thin mist, no people, no ships, no rope around the tree. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
  },
  {
   "種類": "場面",
@@ -242,14 +178,16 @@
   "大きさ": [
    "2K"
   ],
-  "参照": [],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, flat simplified background, few large shapes, no fine detail, ample negative space, soft diffused daylight, no text. Scene: a wide grass field in front of a large quiet mountain, one ancient Japanese pit dwelling with a thatched roof in the field, a faint golden glow along the ridge and a faint warm glow on the roof as if spirits live there, thin mist, no people, no torii gate, not Mount Fuji. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
+  "参照": [
+   "アワシマ"
+  ],
+  "指示文": "traditional Japanese ukiyo-e woodblock print illustration, flat areas of solid color, bold black sumi ink outlines that swell and taper, fine carved hair strands, matte finish without gloss, rich indigo, vermilion, ochre, pine green and cream, natural dignified expression, flat simplified ukiyo-e landscape, few large shapes, clean washi paper texture, no sunburst rays, no signature, no seal, no text. Reference image 1 is for art style only (line, color, paper texture). Do not copy its island or sea. Scene: a wide grass field in front of a large quiet mountain, one ancient Japanese pit dwelling with a thatched roof in the field, a faint golden glow along the ridge and a faint warm glow on the roof as if spirits live there, thin mist, no people, no torii gate, not Mount Fuji. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
  },
  {
   "種類": "場面",
   "番": "12",
   "名": "カット12",
-  "日": "炎をまとって生まれるカグツチ（輪郭だけ・顔なし）",
+  "日": "炎をまとって生まれるカグツチ（丸まって眠る淡い輪郭だけ・顔なし）",
   "型": "戦闘",
   "比率": "5:4",
   "大きさ": [
@@ -258,7 +196,7 @@
   "参照": [
    "カグツチ"
   ],
-  "指示文": "Japanese TV anime cel shading with two-tone shadows, bold brush-drawn outlines with strong line weight variation and dry-brush texture, dramatic sumi ink wash effects layered over the whole image: ink bleeding in the background, ink splatter at the edges, brush-stroke motion trails. Vivid dramatic colors: burning crimson-to-purple sunset sky, deep blue-violet shadows, orange rim light on the lit side, ink splatter in black and gold, no blood, no open wounds. High saturation and high contrast. Mature character design, sharp eyes, realistic proportions. Dynamic low camera angle, sense of enormous scale. Keep the bottom quarter of the image dark and simple with no important details. No text. Character (same face, hair and clothes as reference image 1): small infant-shaped figure made of flame, outline barely visible within fire, no facial features, muted orange and amber. Scene: a newborn fire god appearing in the center of a towering spiral of flame, seen only as a faint small outline inside the fire, sparks flying upward, no other people, no injured person. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
+  "指示文": "traditional Japanese ukiyo-e warrior print illustration, flat areas of solid color, bold black sumi ink outlines that swell and taper, fine carved hair strands, matte finish without gloss, deep black, dark crimson, indigo and gold, high contrast, large rough brush swirls and ink splatter in black and gold, dynamic diagonal composition from a low camera angle, sense of enormous scale, determined noble face, not demonic, clean washi paper texture, no blood, no open wounds, no sunburst rays, no signature, no seal, no text. Subject (same appearance as reference image 1): newborn baby curled up asleep, seen only as a faint pale glowing outline inside a great flame, no facial features, flame in vermilion, orange and gold flat shapes. Scene: the newborn fire god appearing in the center of a towering spiral of flame, curled up asleep as in the reference image, faint and small, sparks flying upward, no other people, no injured person. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
  },
  {
   "種類": "場面",
@@ -273,7 +211,7 @@
   "参照": [
    "イザナミ"
   ],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, simple dark background, ample negative space, dim soft light, no text. Character (same face, hair and clothes as reference image 1): woman in her early thirties, black hair gathered up with a single gold comb, undyed hemp poncho-style robe with a hole for the head, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Scene: the woman lying on her side on a simple straw mat, seen from behind, her face not visible, covered by a plain hemp cloth, warm flickering firelight on the wall, muted desaturated colors, quiet and still, no burns, no wounds. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
+  "指示文": "traditional Japanese ukiyo-e woodblock print illustration, flat areas of solid color, bold black sumi ink outlines that swell and taper, fine carved hair strands, matte finish without gloss, rich indigo, vermilion, ochre, pine green and cream, natural dignified expression, flat dark indigo and black background, light shown as flat shapes of color, clean washi paper texture, no sunburst rays, no signature, no seal, no text. Subject (same face, hair and clothes as reference image 1): woman in her early thirties, long black hair flowing over the front of the shoulders with a golden comb, small red accents at the outer corners of the eyes, oval face, long narrow eyes, pale skin, slim sloping shoulders, vermilion robe with an interlocking-circle pattern, one single-strand necklace of comma-shaped green jade magatama beads. Use the reference images for the people only; do not copy the circular motif behind the head or the frontal portrait pose. Scene: the woman lying on her side on a simple straw mat, seen from behind, her face not visible, covered by a plain hemp cloth, warm flickering firelight on the wall, quiet muted colors, quiet and still, no burns, no wounds. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
  },
  {
   "種類": "場面",
@@ -288,7 +226,7 @@
   "参照": [
    "イザナギ"
   ],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, simple pale background, ample negative space, soft diffused daylight, no text. Character (same face, hair and clothes as reference image 1): man in his late thirties, black hair tied in two large loops at the sides of the head, short chin beard, undyed hemp tunic with tube sleeves, indigo trousers, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Scene: the man on his hands and knees on a wooden floor beside the edge of a straw mat, head bowed low, weeping, one large tear falling and shining softly, muted desaturated colors, only the edge of a plain hemp cloth visible beside him, no body visible. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
+  "指示文": "traditional Japanese ukiyo-e woodblock print illustration, flat areas of solid color, bold black sumi ink outlines that swell and taper, fine carved hair strands, matte finish without gloss, rich indigo, vermilion, ochre, pine green and cream, indigo to golden-ochre sky with flat stylized clouds, clean washi paper texture, no sunburst rays, no signature, no seal, no text. Subject (same face, hair and clothes as reference image 1): man in his late thirties, black hair in two large loops beside the ears with a wooden comb, moustache and short chin beard, long face, long narrow eyes, sun-tanned skin, indigo robe with a hexagon tortoiseshell pattern, one single-strand necklace of comma-shaped green jade magatama beads. Use the reference images for the people only; do not copy the circular motif behind the head or the frontal portrait pose. Scene: the man on his hands and knees on a wooden floor beside the edge of a straw mat, head bowed low, weeping, one large tear falling and shining, quiet muted colors, only the edge of a plain hemp cloth visible beside him, no body visible. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
  },
  {
   "種類": "場面",
@@ -303,7 +241,7 @@
   "参照": [
    "イザナギ"
   ],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, flat simplified background, few large shapes, no fine detail, ample negative space, soft diffused daylight, no text. Character (same face, hair and clothes as reference image 1): man in his late thirties, black hair tied in two large loops at the sides of the head, short chin beard, undyed hemp tunic with tube sleeves, indigo trousers, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Scene: bird's-eye view, a quiet misty mountain covered with forest, a simple low earthen mound in a small clearing, the man standing alone before it, tiny, seen from behind, muted desaturated colors, no gravestone, no torii gate. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
+  "指示文": "traditional Japanese ukiyo-e woodblock print illustration, flat areas of solid color, bold black sumi ink outlines that swell and taper, fine carved hair strands, matte finish without gloss, rich indigo, vermilion, ochre, pine green and cream, natural dignified expression, flat simplified ukiyo-e landscape, few large shapes, clean washi paper texture, no sunburst rays, no signature, no seal, no text. Subject (same face, hair and clothes as reference image 1): man in his late thirties, black hair in two large loops beside the ears with a wooden comb, moustache and short chin beard, long face, long narrow eyes, sun-tanned skin, indigo robe with a hexagon tortoiseshell pattern, one single-strand necklace of comma-shaped green jade magatama beads. Use the reference images for the people only; do not copy the circular motif behind the head or the frontal portrait pose. Scene: bird's-eye view, a quiet misty mountain covered with forest, a simple low earthen mound in a small clearing, the man standing alone before it, tiny, seen from behind, quiet muted colors, no gravestone, no torii gate. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
  },
  {
   "種類": "場面",
@@ -318,7 +256,7 @@
   "参照": [
    "イザナギ"
   ],
-  "指示文": "Japanese TV anime cel shading with two-tone shadows, bold brush-drawn outlines with strong line weight variation and dry-brush texture, dramatic sumi ink wash effects layered over the whole image: ink bleeding in the background, ink splatter at the edges, brush-stroke motion trails. Vivid dramatic colors: burning crimson-to-purple sunset sky, deep blue-violet shadows, orange rim light on the lit side, ink splatter in black and gold, no blood, no open wounds. High saturation and high contrast. Mature character design, sharp eyes, realistic proportions. Dynamic low camera angle, sense of enormous scale. Keep the bottom quarter of the image dark and simple with no important details. No text. Character (same face, hair and clothes as reference image 1): man in his late thirties, black hair tied in two large loops at the sides of the head, short chin beard, undyed hemp tunic with tube sleeves, indigo trousers, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Scene: the man seen as a dark powerful silhouette swinging a long straight ancient sword downward, a great flame bursting apart into scattering sparks in front of him, black and gold ink splatter, nobody else in the image, no child, no body. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
+  "指示文": "traditional Japanese ukiyo-e warrior print illustration, flat areas of solid color, bold black sumi ink outlines that swell and taper, fine carved hair strands, matte finish without gloss, deep black, dark crimson, indigo and gold, high contrast, large rough brush swirls and ink splatter in black and gold, dynamic diagonal composition from a low camera angle, sense of enormous scale, determined noble face, not demonic, clean washi paper texture, no blood, no open wounds, no sunburst rays, no signature, no seal, no text. Subject (same face, hair and clothes as reference image 1): man in his late thirties, black hair in two large loops beside the ears with a wooden comb, moustache and short chin beard, long face, long narrow eyes, sun-tanned skin, indigo robe with a hexagon tortoiseshell pattern, one single-strand necklace of comma-shaped green jade magatama beads. Use the reference images for the people only; do not copy the circular motif behind the head or the frontal portrait pose. Scene: the man seen as a dark powerful silhouette with no facial details swinging a long straight ancient sword downward, a great flame bursting apart into scattering sparks in front of him, black and gold ink splatter, nobody else in the image, no child, no body. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
  },
  {
   "種類": "場面",
@@ -333,7 +271,7 @@
   "参照": [
    "イザナギ"
   ],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, simple dark background, ample negative space, dim soft light, no text. Character (same face, hair and clothes as reference image 1): man in his late thirties, black hair tied in two large loops at the sides of the head, short chin beard, undyed hemp tunic with tube sleeves, indigo trousers, deep azure blue sash, single strand of comma-shaped jade magatama beads (curved, pierced at the thick end). Scene: the man walking away alone, seen from behind, down a stony slope toward the dark opening of a cave between large rocks, cold blue mist flowing out, muted desaturated colors, no torii gate. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
+  "指示文": "traditional Japanese ukiyo-e woodblock print illustration, flat areas of solid color, bold black sumi ink outlines that swell and taper, fine carved hair strands, matte finish without gloss, rich indigo, vermilion, ochre, pine green and cream, natural dignified expression, flat dark indigo and black background, light shown as flat shapes of color, clean washi paper texture, no sunburst rays, no signature, no seal, no text. Subject (same face, hair and clothes as reference image 1): man in his late thirties, black hair in two large loops beside the ears with a wooden comb, moustache and short chin beard, long face, long narrow eyes, sun-tanned skin, indigo robe with a hexagon tortoiseshell pattern, one single-strand necklace of comma-shaped green jade magatama beads. Use the reference images for the people only; do not copy the circular motif behind the head or the frontal portrait pose. Scene: the man walking away alone, seen from behind, down a stony slope toward the dark opening of a cave between large rocks, cold blue mist flowing out, quiet muted colors, no torii gate. main subjects centered and in the upper two-thirds, plain lower quarter. No text."
  },
  {
   "種類": "豆知識",
@@ -345,8 +283,10 @@
   "大きさ": [
    "1K"
   ],
-  "参照": [],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, simple dark background, ample negative space, dim soft light, no text. Scene: a small mound of soft wet earth rising out of a muddy sea at dawn, the first tiny green sprout on top, warm glow behind it. main subject on the right half, left half dark and empty for a title, no people, no text."
+  "参照": [
+   "アワシマ"
+  ],
+  "指示文": "traditional Japanese ukiyo-e woodblock print illustration, flat areas of solid color, bold black sumi ink outlines that swell and taper, fine carved hair strands, matte finish without gloss, rich indigo, vermilion, ochre, pine green and cream, natural dignified expression, flat dark indigo and black background, light shown as flat shapes of color, clean washi paper texture, no sunburst rays, no signature, no seal, no text. Reference image 1 is for art style only (line, color, paper texture). Do not copy its island or sea. Scene: a small mound of soft wet earth rising out of a muddy sea at dawn, the first tiny green sprout on top, warm glow behind it. main subject on the right half, left half dark and empty for a title, no people, no text."
  },
  {
   "種類": "豆知識",
@@ -358,8 +298,10 @@
   "大きさ": [
    "1K"
   ],
-  "参照": [],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, simple dark background, ample negative space, dim soft light, no text. Scene: a small campfire on two crossed logs, glowing embers hidden inside the wood, sparks rising into the dark. main subject on the right half, left half dark and empty for a title, no people, no text."
+  "参照": [
+   "アワシマ"
+  ],
+  "指示文": "traditional Japanese ukiyo-e woodblock print illustration, flat areas of solid color, bold black sumi ink outlines that swell and taper, fine carved hair strands, matte finish without gloss, rich indigo, vermilion, ochre, pine green and cream, natural dignified expression, flat dark indigo and black background, light shown as flat shapes of color, clean washi paper texture, no sunburst rays, no signature, no seal, no text. Reference image 1 is for art style only (line, color, paper texture). Do not copy its island or sea. Scene: a small campfire on two crossed logs, glowing embers hidden inside the wood, sparks rising into the dark. main subject on the right half, left half dark and empty for a title, no people, no text."
  },
  {
   "種類": "豆知識",
@@ -371,7 +313,9 @@
   "大きさ": [
    "1K"
   ],
-  "参照": [],
-  "指示文": "cel-shaded anime illustration, flat cel shading, minimal gradients, thin uniform clean line art, muted low-saturation earth palette, calm unexaggerated expression, simple dark background, ample negative space, dim soft light, no text. Scene: two white ceramic sake bottles with paper stoppers and thin red cords standing on a low plain wooden stand, evening sky behind. main subject on the right half, left half dark and empty for a title, no people, no text."
+  "参照": [
+   "アワシマ"
+  ],
+  "指示文": "traditional Japanese ukiyo-e woodblock print illustration, flat areas of solid color, bold black sumi ink outlines that swell and taper, fine carved hair strands, matte finish without gloss, rich indigo, vermilion, ochre, pine green and cream, natural dignified expression, flat dark indigo and black background, light shown as flat shapes of color, clean washi paper texture, no sunburst rays, no signature, no seal, no text. Reference image 1 is for art style only (line, color, paper texture). Do not copy its island or sea. Scene: two white ceramic sake bottles with paper stoppers and thin red cords standing on a low plain wooden stand, evening sky behind. main subject on the right half, left half dark and empty for a title, no people, no text."
  }
 ]

@@ -8,7 +8,7 @@
   $ python3 生成.py 01 神の顔 --番号 F1 F2           一部だけ作る
 
 鍵は環境の Network secrets が通信に付ける。このプログラムは鍵を読まない・書かない。
-見本の顔は episodes/_anchors/<通し番号>_<名前>_基準.png（決まった顔）を使う。無ければ止まる。
+見本は episodes/_anchors/決定/<通し番号>_<名前>_基準.png（ユーザーがOKした絵）を使う。無ければ止まる。
 """
 import argparse
 import base64
@@ -59,7 +59,7 @@ def 帳簿に書く(名, 中身):
 def 本体を作る(x, 大きさ):
     部 = []
     for 名 in x['参照']:
-        候 = glob.glob(os.path.join(根, 'episodes', '_anchors', f'[0-9][0-9]_{名}_基準.png'))
+        候 = glob.glob(os.path.join(根, 'episodes', '_anchors', '決定', f'[0-9][0-9]_{名}_基準.png'))
         if len(候) != 1:
             sys.exit(f'✗ 見本の顔が1枚に決まらない：{名} {候}')
         p = 候[0]
