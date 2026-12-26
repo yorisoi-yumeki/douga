@@ -1,0 +1,250 @@
+{
+ "話": 1,
+ "題": "国産み・神生み",
+ "_説明": "第1話の絵の場面句。画風句と固定句は docs から取るので、ここには書かない。人＝キャラ設定表の名前。型＝通常／感情／遠景／暗い／戦闘（docs/絵柄仕様.md 1節・1b節）。人のいない場面は「人」を空にする（アワシマの絵を画風だけの見本に渡す）",
+ "場面": [
+  {
+   "番": "01",
+   "カット": 1,
+   "型": "暗い",
+   "人": [
+    "イザナミ"
+   ],
+   "日": "炎の明かりに浮かぶイザナミの横顔。やけどは描かない",
+   "句": "side profile close-up of the woman, eyes gently closed, face lit by warm orange firelight from one side as one flat shape of color, deep indigo darkness behind her, no burns, no wounds"
+  },
+  {
+   "番": "02-1",
+   "カット": 2,
+   "型": "遠景",
+   "人": [],
+   "日": "天と地が分かれる情景",
+   "句": "the beginning of the world, bright clear mist rising upward and dark heavy mist sinking downward, a single glowing horizon line opening between them, no people, no land, no sun"
+  },
+  {
+   "番": "02-3",
+   "カット": 2,
+   "型": "暗い",
+   "人": [],
+   "日": "二つの光が結ばれ、新しい光が生まれる",
+   "句": "two flowing ribbons of light, one pale gold and one pale blue, tying together into a loose knot in the center, a new small bright light being born from the knot, dark blue emptiness behind, no people, no planets, no galaxy"
+  },
+  {
+   "番": "02-4",
+   "カット": 2,
+   "型": "遠景",
+   "人": [],
+   "日": "水に浮いた脂のように漂う大地",
+   "句": "a formless young earth, pale patches drifting on a calm grey-green sea like oil floating on water, no solid land, no people, no plants, low mist"
+  },
+  {
+   "番": "03",
+   "カット": 3,
+   "型": "遠景",
+   "人": [
+    "イザナギ",
+    "イザナミ"
+   ],
+   "日": "天の浮橋から天沼矛を下ろし、海をかき混ぜる二柱（俯瞰）",
+   "句": "high angle view, the man and the woman seen large in the upper half, on a floating bridge of clouds, together holding one long ancient spear decorated with jade beads, its tip lowered into the sea below, a large slow whirlpool turning around the tip",
+   "大きさ": [
+    "2K"
+   ]
+  },
+  {
+   "番": "04",
+   "カット": 4,
+   "型": "遠景",
+   "人": [
+    "イザナギ",
+    "イザナミ"
+   ],
+   "日": "オノゴロ島に立つ天の御柱と八尋殿（見上げる）",
+   "句": "low angle shot, one enormous plain round wooden pillar rising into the clouds on a small rocky island, a wide ancient Japanese raised-floor wooden hall with a thatched roof beside it, the man and the woman tiny at the foot of the pillar looking up, no torii gate, no modern shrine, no decoration on the pillar"
+  },
+  {
+   "番": "05",
+   "カット": 5,
+   "型": "通常",
+   "人": [
+    "イザナギ",
+    "イザナミ"
+   ],
+   "日": "柱を逆方向から回り、出会う二柱（カット8でも使うので、どちらが話しているかは決めない）",
+   "句": "a huge plain wooden pillar in the center, the woman stepping out from behind it on one side and the man from the other side, the two meeting face to face, both with a gentle smile and closed mouths, fully clothed, warm golden sky",
+   "大きさ": [
+    "1K",
+    "2K"
+   ]
+  },
+  {
+   "番": "06",
+   "カット": 6,
+   "型": "遠景",
+   "人": [
+    "ヒルコ"
+   ],
+   "日": "葦の船が波間に遠ざかる。黄色いおくるみだけ見え、顔は見せない",
+   "句": "the small reed boat drifting away on a wide calm sea, seen from the shore behind, small in the distance, the pale yellow bundle just visible inside, quiet muted colors, thin mist, no people, no face"
+  },
+  {
+   "番": "07",
+   "カット": 7,
+   "型": "通常",
+   "人": [],
+   "日": "天上から見下ろす神々（顔は描かず、光の中の影で示す）",
+   "句": "low angle shot, a pale golden sky behind them, five tall dignified figures in ancient robes standing in a row on clouds, seen only as flat dark silhouettes against the bright sky, faces not visible, no halos, no wings"
+  },
+  {
+   "番": "09",
+   "カット": 9,
+   "型": "遠景",
+   "人": [],
+   "日": "島が浮かぶ前の海と霧（島の形はプログラムで正確に重ねる）",
+   "句": "bird's-eye view, a wide calm blue-green sea seen from very high above, drifting mist, gentle light glowing from under the water in the center, no islands, no land, no map, no people"
+  },
+  {
+   "番": "11-1",
+   "カット": 11,
+   "型": "遠景",
+   "人": [],
+   "日": "神が宿る情景①　海と河口、風に揺れる木",
+   "句": "the mouth of a river meeting the open sea on the left, one great old tree bending in a strong wind on the right with leaves streaming through the air, a faint pale blue glow inside a wave and a faint green glow inside the trunk as if spirits live there, thin mist, no people, no ships, no rope around the tree",
+   "大きさ": [
+    "2K"
+   ]
+  },
+  {
+   "番": "11-2",
+   "カット": 11,
+   "型": "遠景",
+   "人": [],
+   "日": "神が宿る情景②　山と野原、住まい",
+   "句": "a wide grass field in front of a large quiet mountain, one ancient Japanese pit dwelling with a thatched roof in the field, a faint golden glow along the ridge and a faint warm glow on the roof as if spirits live there, thin mist, no people, no torii gate, not Mount Fuji",
+   "大きさ": [
+    "2K"
+   ]
+  },
+  {
+   "番": "12",
+   "カット": 12,
+   "型": "戦闘",
+   "人": [
+    "カグツチ"
+   ],
+   "日": "炎をまとって生まれるカグツチ（丸まって眠る淡い輪郭だけ・顔なし）",
+   "句": "the newborn fire god appearing in the center of a towering spiral of flame, curled up asleep as in the reference image, faint and small, sparks flying upward, no other people, no injured person"
+  },
+  {
+   "番": "13",
+   "カット": 13,
+   "型": "暗い",
+   "人": [
+    "イザナミ"
+   ],
+   "日": "床に伏すイザナミの後ろ姿と、揺れる炎の明かり",
+   "句": "the woman lying on her side on a simple straw mat, seen from behind, her face not visible, covered by a plain hemp cloth, warm flickering firelight on the wall, quiet muted colors, quiet and still, no burns, no wounds"
+  },
+  {
+   "番": "14",
+   "カット": 14,
+   "型": "感情",
+   "人": [
+    "イザナギ"
+   ],
+   "日": "枕元に這いつくばって泣くイザナギ",
+   "句": "the man on his hands and knees on a wooden floor beside the edge of a straw mat, head bowed low, weeping, one large tear falling and shining, quiet muted colors, only the edge of a plain hemp cloth visible beside him, no body visible",
+   "大きさ": [
+    "2K"
+   ]
+  },
+  {
+   "番": "15",
+   "カット": 15,
+   "型": "遠景",
+   "人": [
+    "イザナギ"
+   ],
+   "日": "山に葬る。霧の山で、塚の前に立つイザナギ（俯瞰）",
+   "句": "bird's-eye view, a quiet misty mountain covered with forest, a simple low earthen mound in a small clearing, the man standing alone before it, tiny, seen from behind, quiet muted colors, no gravestone, no torii gate"
+  },
+  {
+   "番": "16",
+   "カット": 16,
+   "型": "戦闘",
+   "人": [
+    "イザナギ"
+   ],
+   "日": "十拳剣を振り下ろすイザナギの影と、散る炎。斬られる子と血は描かない",
+   "句": "the man seen as a dark powerful silhouette with no facial details swinging a long straight ancient sword downward, a great flame bursting apart into scattering sparks in front of him, black and gold ink splatter, nobody else in the image, no child, no body"
+  },
+  {
+   "番": "21",
+   "カット": 21,
+   "型": "暗い",
+   "人": [
+    "イザナギ"
+   ],
+   "日": "次回予告。黄泉比良坂へ向かうイザナギの後ろ姿",
+   "句": "the man walking away alone, seen from behind, down a stony slope toward the dark opening of a cave between large rocks, cold blue mist flowing out, quiet muted colors, no torii gate"
+  }
+ ],
+ "顔": [],
+ "豆知識": [
+  {
+   "番": "M1",
+   "型": "暗い",
+   "今の絵": "固まる大地",
+   "日": "神世七代（泥の大地が固まっていく）",
+   "句": "a small mound of soft wet earth rising out of a muddy sea at dawn, the first tiny green sprout on top, warm glow behind it"
+  },
+  {
+   "番": "M2",
+   "型": "暗い",
+   "今の絵": "種火",
+   "日": "隠れた霊（物の中に隠れて宿る火）",
+   "句": "a small campfire on two crossed logs, glowing embers hidden inside the wood, sparks rising into the dark"
+  },
+  {
+   "番": "M3",
+   "型": "暗い",
+   "今の絵": "酒の器",
+   "日": "口噛み酒（白い酒の器）",
+   "句": "two white ceramic sake bottles with paper stoppers and thin red cords standing on a low plain wooden stand, evening sky behind"
+  }
+ ],
+ "使い回し": [
+  {
+   "カット": 1,
+   "場面": "泣き伏すイザナギ",
+   "作り方": "カット14の絵に寄って使う"
+  },
+  {
+   "カット": 2,
+   "場面": "まんなかで光り、消えていく点",
+   "作り方": "光の点だけなので、自作プログラムで描く"
+  },
+  {
+   "カット": 2,
+   "場面": "天の浮橋に立つ二柱",
+   "作り方": "カット3の絵の上半分に寄って使う"
+  },
+  {
+   "カット": 8,
+   "場面": "やり直す二柱",
+   "作り方": "カット5の絵を左右反転して使う（やり直しだと伝わる）"
+  },
+  {
+   "カット": 10,
+   "場面": "瀬戸内の小島",
+   "作り方": "カット9の海に、6島を地図どおりの形で重ねる"
+  },
+  {
+   "カット": 11,
+   "場面": "4つの情景（住まい・海・木・山）",
+   "作り方": "2枚にまとめ、寄る場所を変えて見せる"
+  }
+ ],
+ "_大きさ": "書かなければ1K。大きく寄って使う絵だけ2K。[1K, 2K] は、完成サイズ（1920×1080）の画面で見くらべるために両方作る",
+ "_顔": "イザナギ・イザナミ・カグツチ・ヒルコ・アワシマは決定済み（episodes/_anchors/決定/）。新しく作る顔はない"
+}
